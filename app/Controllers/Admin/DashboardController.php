@@ -121,4 +121,17 @@ class DashboardController {
             'pagesWithoutSeo'  => $pagesWithoutSeo,
         ]);
     }
+
+    public function syncContent(): void {
+        $db = Database::getInstance();
+        $syncFn = require dirname(__DIR__, 2) . '/Data/sync_live_content.php';
+        $logs = $syncFn($db);
+        header('Content-Type: text/html; charset=UTF-8');
+        echo '<!DOCTYPE html><html><head><title>Content Sync Complete</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:24px;background:#f8fafc;color:#0f172a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px}h1{margin-top:0;font-size:22px;color:#059669}li{margin:6px 0}a{display:inline-block;margin-top:16px;padding:10px 18px;background:#0f172a;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}</style></head><body><div class="card">';
+        echo '<h1>Live Database Content Synced (' . htmlspecialchars($db->getDriver()) . ')</h1><ul>';
+        foreach ($logs as $l) {
+            echo '<li>' . htmlspecialchars($l) . '</li>';
+        }
+        echo '</ul><a href="/" target="_blank">View Live Website</a> <a href="/admin" style="background:#d97706;margin-left:8px;">Back to Admin</a></div></body></html>';
+    }
 }

@@ -17,8 +17,9 @@ $router->post('/admin/login', [AuthController::class, 'login']);
 $router->get('/admin/logout', [AuthController::class, 'logout']);
 
 // ── Dashboard ──
-$router->get('/admin',           [DashboardController::class, 'index'], [AuthMiddleware::class]);
-$router->get('/admin/dashboard', [DashboardController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/admin',              [DashboardController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/admin/dashboard',    [DashboardController::class, 'index'], [AuthMiddleware::class]);
+$router->get('/admin/sync-content', [DashboardController::class, 'syncContent'], [AuthMiddleware::class]);
 
 // ── Pages & CMS ──
 $router->get('/admin/pages',             [\App\Controllers\Admin\PagesController::class, 'index'],      [AuthMiddleware::class]);
