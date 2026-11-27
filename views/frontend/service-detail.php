@@ -584,6 +584,23 @@ foreach ($highlights as $h) {
       <span class="srv-gold-line"></span>
     </div>
 
+    <?php if (!empty($service['eeat_answer'])): ?>
+    <!-- Direct Answer & E-E-A-T Summary (AIO / AEO / GEO) -->
+    <div class="p-4 rounded-4 mb-5 border" style="background: #F8FAFC; border-color: #E2E8F0 !important;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 fs-11 fw-bold">
+          <i class="bi bi-patch-check-fill me-1"></i> SOLUTION OVERVIEW
+        </span>
+        <span class="text-muted fs-12 fw-semibold">
+          <i class="bi bi-building-check text-warning me-1"></i> GoldMatrix Software FZE LLC · Ajman, UAE · 15+ Years Jewellery Domain Experience
+        </span>
+      </div>
+      <p class="mb-0 text-dark fw-medium" style="font-size: 15.5px; line-height: 1.7;">
+        <?= e($service['eeat_answer']) ?>
+      </p>
+    </div>
+    <?php endif; ?>
+
     <!-- Spotlight Row 1: Core Engine & Automation -->
     <div class="row align-items-center g-5 srv-spotlight-row">
       <div class="col-lg-6">
@@ -834,7 +851,7 @@ foreach ($highlights as $h) {
               <div class="row g-2 mb-3">
                 <div class="col-md-6">
                   <label class="form-label fs-12 fw-bold text-secondary mb-1">Mobile / WhatsApp <span class="text-danger">*</span></label>
-                  <input type="tel" name="phone" class="form-control" placeholder="+91 98765 43210" required>
+                  <input type="tel" name="phone" class="form-control" placeholder="+971 50 123 4567" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label fs-12 fw-bold text-secondary mb-1">Email Address</label>

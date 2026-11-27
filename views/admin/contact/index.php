@@ -623,16 +623,27 @@ if (!is_array($faqs) || empty($faqs)) {
           </div>
         </div>
 
-        <div class="field-group">
-          <label class="form-label-section">UAE Office Google Maps Embed Iframe URL</label>
-          <input type="text" name="contact_map_uae_embed" class="form-control font-monospace fs-12" value="<?= e($settings['contact_map_uae_embed'] ?? 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.319766526145!2d55.385412!3d25.327091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5bc03cb1bd3b%3A0x86708ad00d075218!2sCentral%20Gold%20Souq%2C%20Sharjah!5e0!3m2!1sen!2sae!4v1700000000000') ?>" placeholder="https://www.google.com/maps/embed?...">
-          <div class="form-hint">Paste the URL from Google Maps -> Share -> Embed a map (the "src" attribute only).</div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label-section">UAE Map Card Title</label>
+            <input type="text" name="contact_map_uae_title" class="form-control fw-semibold" value="<?= e($settings['contact_map_uae_title'] ?? 'Conqueror Tower, Ajman UAE') ?>" placeholder="e.g. Conqueror Tower, Ajman UAE">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label-section">UAE "Open in Maps" Link</label>
+            <input type="text" name="contact_map_uae_link" class="form-control font-monospace fs-12" value="<?= e($settings['contact_map_uae_link'] ?? '') ?>" placeholder="https://maps.google.com/?q=...">
+          </div>
         </div>
 
         <div class="field-group">
-          <label class="form-label-section">India Tech Hub Google Maps Embed Iframe URL</label>
-          <input type="text" name="contact_map_india_embed" class="form-control font-monospace fs-12" value="<?= e($settings['contact_map_india_embed'] ?? 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119066.42985160846!2d78.990108!3d21.161028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c0a5a31faf13%3A0x19b37d30d1785929!2sMIDC%20Industrial%20Area%2C%20Nagpur!5e0!3m2!1sen!2sin!4v1700000000000') ?>" placeholder="https://www.google.com/maps/embed?...">
-          <div class="form-hint">Paste the URL from Google Maps -> Share -> Embed a map for India location.</div>
+          <label class="form-label-section">UAE Office Google Maps Embed Iframe URL</label>
+          <input type="text" name="contact_map_uae_embed" class="form-control font-monospace fs-12" value="<?= e($settings['contact_map_uae_embed'] ?? 'https://maps.google.com/maps?q=Conqueror+Tower+-+Al+Ittihad+St+-+near+Galleria+Mall+-+Ajman+Industrial+1+-+Ajman+-+United+Arab+Emirates&output=embed') ?>" placeholder="https://maps.google.com/maps?q=...&output=embed or full <iframe>">
+          <div class="form-hint">Paste the Google Maps Embed URL (or the full &lt;iframe&gt; code from Google Maps → Share → Embed a map).</div>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label-section">Second Office Google Maps Embed Iframe URL (Optional)</label>
+          <input type="text" name="contact_map_india_embed" class="form-control font-monospace fs-12" value="<?= e($settings['contact_map_india_embed'] ?? '') ?>" placeholder="Leave empty to show only UAE map, or paste Embed URL">
+          <div class="form-hint">Optional: Leave empty to hide the second map, or paste a Google Maps Embed URL / &lt;iframe&gt;.</div>
         </div>
 
         <div class="d-flex justify-content-end mt-4 pt-2 border-top">

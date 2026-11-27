@@ -699,17 +699,17 @@ h1, h2, h3, h4, h5, h6,
 }
 .hero-feature-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 24px;
 }
 .hero-feature-pill {
   display: inline-flex;
   align-items: center;
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 6px 16px;
+  padding: 5px 12px;
   border-radius: 50px;
   white-space: nowrap;
   letter-spacing: 0.1px;
@@ -735,12 +735,13 @@ h1, h2, h3, h4, h5, h6,
 }
 @media (max-width: 576px) {
   .hero-feature-pills {
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 20px;
   }
   .hero-feature-pill {
-    font-size: 12px;
-    padding: 5px 12px;
+    font-size: 11px;
+    padding: 4px 10px;
   }
 }
 .hero-btns {
@@ -917,8 +918,11 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   align-items: center;
   gap: 0;
-  animation: brandsScroll 28s linear infinite;
+  width: max-content;
+  animation: brandsScroll 45s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .brands-track:hover {
   animation-play-state: paused;
@@ -931,8 +935,8 @@ h1, h2, h3, h4, h5, h6,
   flex-shrink: 0;
 }
 @keyframes brandsScroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 /* Individual brand logo card */
 .brand-logo {
@@ -957,6 +961,7 @@ h1, h2, h3, h4, h5, h6,
   opacity: 1;
   transition: transform 0.2s ease;
   display: block;
+  transform: translateZ(0);
 }
 .brand-logo:hover img {
   filter: none;
@@ -1601,36 +1606,42 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   gap: 20px;
   width: max-content;
-  animation: slideCountriesMarquee 130s linear infinite;
+  animation: slideCountriesMarquee 800s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 .countries-slide-track:hover {
   animation-play-state: paused;
 }
 @keyframes slideCountriesMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 .country-map-card {
   width: 260px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  backdrop-filter: blur(8px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .country-map-card:hover {
   transform: translateY(-6px);
-  border-color: #DC9423;
+  border-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.country-map-card:focus,
+.country-map-card:active {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 .country-map-img-box {
   width: 100%;
-  height: 140px;
+  height: 155px;
   background: radial-gradient(circle at center, rgba(15, 23, 42, 0.8) 0%, rgba(2, 6, 23, 0.95) 100%);
   position: relative;
   display: flex;
@@ -1650,10 +1661,10 @@ h1, h2, h3, h4, h5, h6,
   pointer-events: none;
 }
 .country-map-img {
-  width: 76px;
-  height: 50px;
+  width: 112px;
+  height: 74px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.18);
   position: relative;
@@ -1661,8 +1672,8 @@ h1, h2, h3, h4, h5, h6,
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .country-map-card:hover .country-map-img {
-  transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
 }
 .country-map-content {
   padding: 14px 18px 16px;

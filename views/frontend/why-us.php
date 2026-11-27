@@ -280,7 +280,7 @@ require __DIR__ . '/partials/header.php';
     </h1>
 
     <p class="why-hero-sub">
-      Generic software like Tally, SAP, or Zoho cannot handle daily gold rate fluctuations, 4-decimal karat purities, Karigar metal loss, or 3-second RFID tray audits. GoldMatrix combines all 10 core jewellery operations in one connected platform.
+      Generic software like Tally, SAP, or Zoho is not built for live gold-rate changes, 4-decimal karat purities, karigar metal loss, old-gold exchange or RFID tray audits. GoldMatrix Software FZE LLC (Ajman, UAE) brings all 10 core jewellery ERP modules into one connected platform.
     </p>
 
     <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
@@ -321,7 +321,7 @@ require __DIR__ . '/partials/header.php';
           <p class="why-feat-desc">Broadcasts real-time 24K, 22K, 18K &amp; Silver market rates instantly to all showroom counter POS screens and HDMI TV rate boards.</p>
           <div class="why-feat-highlight">
             <i class="bi bi-check-circle-fill"></i>
-            <span>Instant rate sync across 50+ stores</span>
+            <span>Centralized rate sync across branches</span>
           </div>
         </div>
       </div>
@@ -350,10 +350,10 @@ require __DIR__ . '/partials/header.php';
             <span class="why-module-badge">Module 03</span>
           </div>
           <h3 class="why-feat-title">Showroom Operations &amp; Touch POS</h3>
-          <p class="why-feat-desc">3-second fast touch counter billing with barcode tag scanning, old gold melting exchange calculations, and customer saving schemes.</p>
+          <p class="why-feat-desc">Fast touch counter billing with barcode tag scanning, old-gold melting exchange calculations, and customer saving schemes.</p>
           <div class="why-feat-highlight">
             <i class="bi bi-check-circle-fill"></i>
-            <span>3x faster counter checkout</span>
+            <span>Streamlined counter checkout</span>
           </div>
         </div>
       </div>
@@ -369,7 +369,7 @@ require __DIR__ . '/partials/header.php';
           <p class="why-feat-desc">End-to-end custom bridal order workflows with reference sample photos, gold rate advance locks, and delivery milestone alerts.</p>
           <div class="why-feat-highlight">
             <i class="bi bi-check-circle-fill"></i>
-            <span>100% on-time bridal deliveries</span>
+            <span>Clear delivery milestone tracking</span>
           </div>
         </div>
       </div>
@@ -446,10 +446,10 @@ require __DIR__ . '/partials/header.php';
             <span class="why-module-badge">Module 09</span>
           </div>
           <h3 class="why-feat-title">Stock &amp; UHF RFID Automation</h3>
-          <p class="why-feat-desc">Scan 500+ items on display trays in 3 seconds. Certified digital scale connectivity (Essae, Mettler) and multi-branch stock transfers.</p>
+          <p class="why-feat-desc">Scan tagged jewellery across display trays with compatible UHF RFID readers, connect digital weighing scales and manage multi-branch stock transfers.</p>
           <div class="why-feat-highlight">
             <i class="bi bi-check-circle-fill"></i>
-            <span>85% faster physical audits</span>
+            <span>Rapid tray &amp; vault verification</span>
           </div>
         </div>
       </div>
@@ -465,7 +465,7 @@ require __DIR__ . '/partials/header.php';
           <p class="why-feat-desc">Connect unlimited retail stores, wholesale hubs, and manufacturing facilities into a single unified database with conflict-free offline counter resilience and automated hourly backups.</p>
           <div class="why-feat-highlight bg-white">
             <i class="bi bi-shield-check"></i>
-            <span>99.9% Uptime Guarantee • AES-256 Encryption • UAE &amp; India Data Compliance</span>
+            <span>Role-Based Access • Encrypted Storage • UAE &amp; Global Ready</span>
           </div>
         </div>
       </div>
@@ -519,10 +519,10 @@ require __DIR__ . '/partials/header.php';
       </div>
 
       <div class="comp-data-row">
-        <div class="fw-bold text-dark">UHF RFID 3-Second Tray Audits</div>
+        <div class="fw-bold text-dark">UHF RFID Tray Audits</div>
         <div class="comp-goldmatrix-col">
           <i class="bi bi-check-circle-fill"></i>
-          <span>Native drivers for Chainway, Zebra &amp; tray readers</span>
+          <span>Compatible with UHF RFID readers &amp; tray scanners</span>
         </div>
         <div class="comp-generic-col">
           <i class="bi bi-x-circle"></i>
@@ -578,31 +578,61 @@ require __DIR__ . '/partials/header.php';
     <div class="row g-4">
       <div class="col-lg-3 col-6">
         <div class="metric-box-item">
-          <div class="metric-num">85%</div>
-          <div class="metric-lbl">Faster Inventory Audits with RFID</div>
+          <div class="metric-num">10 Modules</div>
+          <div class="metric-lbl">Connected Jewellery ERP Suite</div>
         </div>
       </div>
       <div class="col-lg-3 col-6">
         <div class="metric-box-item">
-          <div class="metric-num">0%</div>
-          <div class="metric-lbl">Calculation Discrepancies in Karat Purity</div>
+          <div class="metric-num">0.0001g</div>
+          <div class="metric-lbl">Precision Weight &amp; Purity Math</div>
         </div>
       </div>
       <div class="col-lg-3 col-6">
         <div class="metric-box-item">
-          <div class="metric-num">3x</div>
-          <div class="metric-lbl">Faster POS Checkout &amp; Invoicing</div>
+          <div class="metric-num">15+ Years</div>
+          <div class="metric-lbl">Jewellery Domain Experience</div>
         </div>
       </div>
       <div class="col-lg-3 col-6">
         <div class="metric-box-item">
-          <div class="metric-num">99.9%</div>
-          <div class="metric-lbl">Cloud Uptime &amp; Customer Retention</div>
+          <div class="metric-num">24K–925</div>
+          <div class="metric-lbl">Live Gold &amp; Silver Rate Sync</div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<?php if (!empty($why_faqs)): ?>
+<!-- ══════════════════════════════════════════════════
+     5. FREQUENTLY ASKED QUESTIONS (AEO / AIO)
+══════════════════════════════════════════════════ -->
+<section style="background: #FFFFFF; padding: 80px 5%; border-bottom: 1px solid #E2E8F0;">
+  <div class="container" style="max-width: 920px;">
+    <div class="text-center mb-5">
+      <div class="why-eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+      <h2 class="h2 fw-bold text-dark mb-0">Questions About GoldMatrix Jewellery ERP</h2>
+    </div>
+    <div class="accordion" id="whyFaqAcc">
+      <?php foreach ($why_faqs as $idx => $faq): ?>
+        <div class="accordion-item mb-3 border rounded-3 overflow-hidden">
+          <h3 class="accordion-header">
+            <button class="accordion-button <?= $idx === 0 ? '' : 'collapsed' ?> fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#whyFaqC<?= $idx ?>">
+              <?= e($faq['q']) ?>
+            </button>
+          </h3>
+          <div id="whyFaqC<?= $idx ?>" class="accordion-collapse collapse <?= $idx === 0 ? 'show' : '' ?>" data-bs-parent="#whyFaqAcc">
+            <div class="accordion-body text-secondary" style="line-height: 1.7;">
+              <?= e($faq['a']) ?>
+            </div>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- ══════════════════════════════════════════════════
      5. CONVERSION CTA
@@ -610,7 +640,7 @@ require __DIR__ . '/partials/header.php';
 <section class="why-cta-sec">
   <div class="container" style="max-width: 800px;">
     <h2 class="h2 fw-bold text-white mb-3">Transform Your Jewellery Business with GoldMatrix</h2>
-    <p class="text-white-50 fs-16 mb-4">Join 1,500+ jewellery showrooms and manufacturing units experiencing complete control and clarity.</p>
+    <p class="text-white-50 fs-16 mb-4">See how GoldMatrix Jewellery ERP brings retail POS, wholesale, manufacturing, RFID inventory and accounting into one connected system.</p>
     <div class="d-flex flex-wrap justify-content-center gap-3">
       <a href="/request-demo" class="btn-intl-primary">
         <span>Request Personalized Demo</span>

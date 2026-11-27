@@ -28,7 +28,7 @@ class ContactPageController {
             ['contact_uae_enabled',        '1', 'Show UAE Headquarters Card', 'select'],
             ['contact_uae_tag',            'INTERNATIONAL HEADQUARTERS', 'UAE Card Badge', 'text'],
             ['contact_uae_country',        'United Arab Emirates (Headquarters)', 'UAE Title', 'text'],
-            ['contact_uae_address',        'Shop No. 25/A, Central Gold Souq Block No. 8, Al Majaz -1 King Faisal Road - Sharjah', 'UAE Address', 'textarea'],
+            ['contact_uae_address',        'Conqueror Tower - Al Ittihad St - near Galleria Mall - Ajman Industrial 1 - Ajman - United Arab Emirates', 'UAE Address', 'textarea'],
             ['contact_uae_phone',          '+971 502743168', 'UAE Phone', 'text'],
             ['contact_uae_whatsapp',       '+971 502743168', 'UAE WhatsApp', 'text'],
             ['contact_uae_email',          'info@goldmatrixsoftware.com', 'UAE Email', 'email'],
@@ -66,7 +66,9 @@ class ContactPageController {
             ['contact_maps_enabled',       '1', 'Show Interactive Google Maps Section', 'select'],
             ['contact_maps_title',         'Visit Our Global Offices', 'Maps Title', 'text'],
             ['contact_maps_subtitle',      'Visit our international technology centers or schedule an in-person boardroom demonstration.', 'Maps Subtitle', 'textarea'],
-            ['contact_map_uae_embed',      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.319766526145!2d55.385412!3d25.327091!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5bc03cb1bd3b%3A0x86708ad00d075218!2sCentral%20Gold%20Souq%2C%20Sharjah!5e0!3m2!1sen!2sae!4v1700000000000', 'UAE Map Embed URL', 'textarea'],
+            ['contact_map_uae_title',      'Conqueror Tower, Ajman UAE', 'UAE Map Card Title', 'text'],
+            ['contact_map_uae_link',       'https://maps.google.com/?q=Conqueror+Tower+-+Al+Ittihad+St+-+near+Galleria+Mall+-+Ajman+Industrial+1+-+Ajman+-+United+Arab+Emirates', 'UAE Open in Maps Link', 'text'],
+            ['contact_map_uae_embed',      'https://maps.google.com/maps?q=Conqueror+Tower+-+Al+Ittihad+St+-+near+Galleria+Mall+-+Ajman+Industrial+1+-+Ajman+-+United+Arab+Emirates&output=embed', 'UAE Map Embed URL (or paste full iframe)', 'textarea'],
             ['contact_map_india_embed',    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119066.42985160846!2d78.990108!3d21.161028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd4c0a5a31faf13%3A0x19b37d30d1785929!2sMIDC%20Industrial%20Area%2C%20Nagpur!5e0!3m2!1sen!2sin!4v1700000000000', 'India Map Embed URL', 'textarea'],
 
             // ── Section 7: FAQs ──

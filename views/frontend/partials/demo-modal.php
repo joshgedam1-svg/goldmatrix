@@ -257,7 +257,7 @@
       <div class="modal-body">
         
         <h2 class="demo-title-h2">Book a Free Demo</h2>
-        <p class="demo-subtitle-p">See how GoldMatrix can work for your business.</p>
+        <p class="demo-subtitle-p">Tell us a little about your jewellery business so the demo can focus on the workflows you care about.</p>
 
         <!-- 4 Feature Badges Row -->
         <div class="d-flex align-items-center gap-3 flex-wrap mb-3.5 pb-1">

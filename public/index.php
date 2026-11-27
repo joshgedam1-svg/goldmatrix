@@ -79,6 +79,16 @@ if (preg_match('#^/(uploads|assets)/(.*)$#i', $cleanPath)) {
     }
 }
 
+// Enforce single canonical URL by stripping trailing slashes on all non-root GET/HEAD requests (SEO duplicate prevention)
+$requestMethod = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+if (in_array($requestMethod, ['GET', 'HEAD'], true) && $cleanPath !== '/' && substr($cleanPath, -1) === '/') {
+    $canonicalPath = rtrim($cleanPath, '/');
+    $qs = !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '';
+    $redirectUrl = ($baseFolder ? rtrim($baseFolder, '/') : '') . $canonicalPath . $qs;
+    header('Location: ' . $redirectUrl, true, 301);
+    exit;
+}
+
 // Register Autoloader
 require_once $baseDir . '/app/Autoloader.php';
 \App\Autoloader::register();

@@ -202,8 +202,11 @@ if (!function_exists('get_flash')) {
 }
 
 if (!function_exists('redirect')) {
-    function redirect(string $url): void {
-        header("Location: " . $url);
+    function redirect(string $url, int $statusCode = 302): void {
+        if (strpos($url, 'http://') !== 0 && strpos($url, 'https://') !== 0) {
+            $url = site_url($url);
+        }
+        header("Location: " . $url, true, $statusCode);
         exit;
     }
 }

@@ -513,31 +513,37 @@ $ctaBg = setting('about_cta_bg_image', 'https://images.unsplash.com/photo-151556
 </style>
 
 <!-- ══════════════════════════════════════════════════
-     1. HERO SECTION
+     1. HERO & JEWELLERY SOFTWARE BUILT AROUND JEWELLERS
 ══════════════════════════════════════════════════ -->
 <section class="sec-hero">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
     <div class="row align-items-center g-5">
       
       <div class="col-lg-6 text-center text-lg-start">
-        <h1 class="ab-h1"><?= e(setting('about_hero_title', 'About GoldMatrix')) ?></h1>
-        <p class="ab-lead ab-lead-dark mb-4">
-          <?= e(setting('about_hero_lead', 'GoldMatrix is a jewellery business software company helping jewellery businesses simplify operations, improve control and grow with confidence.')) ?>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.3); color: #FBBF24; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;">
+          ABOUT GOLDMATRIX
+        </div>
+        <h1 class="ab-h1">About GoldMatrix: Our Story, Team &amp; Jewellery Expertise</h1>
+        <p class="ab-lead ab-lead-dark mb-3" style="font-weight: 600; color: #E2E8F0;">
+          We build jewellery software around the needs of retailers, wholesalers and manufacturers.
+        </p>
+        <p class="ab-lead ab-lead-dark mb-4" style="font-size: 15px;">
+          GoldMatrix provides jewellery ERP software for retailers, wholesalers, manufacturers, bullion traders and gold-loan businesses. It brings tools for sales, stock, orders, production and accounts into one platform, helping jewellery teams manage their everyday work with clearer records.
         </p>
         <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3">
           <button type="button" class="btn-ab-gold" data-bs-toggle="modal" data-bs-target="#bookDemoModal">
-            <span><?= e(setting('about_hero_btn1_text', 'Book a Free Demo')) ?></span>
+            <span>Book a Free Demo</span>
             <i class="bi bi-arrow-right"></i>
           </button>
-          <a href="<?= e(setting('about_hero_btn2_link', '/solutions')) ?>" class="btn-ab-outline">
-            <span><?= e(setting('about_hero_btn2_text', 'Explore Solutions')) ?></span>
+          <a href="/solutions" class="btn-ab-outline">
+            <span>Explore Solutions</span>
           </a>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="ab-img-wrapper">
-          <img src="<?= e(setting('about_hero_image', 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix International Jewellery Environment" class="ab-img-fluid" loading="eager" fetchpriority="high" decoding="async">
+          <img src="<?= e(setting('about_hero_image', 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix Jewellery ERP Software" class="ab-img-fluid" loading="eager" fetchpriority="high" decoding="async">
         </div>
       </div>
 
@@ -554,14 +560,17 @@ $ctaBg = setting('about_cta_bg_image', 'https://images.unsplash.com/photo-151556
       
       <div class="col-lg-6 order-2 order-lg-1">
         <div class="ab-img-wrapper">
-          <img src="<?= e(setting('about_whoweare_image', 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix Company Team & Workspace" class="ab-img-fluid" loading="lazy" decoding="async">
+          <img src="<?= e(setting('about_whoweare_image', 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix Software FZE LLC Team" class="ab-img-fluid" loading="lazy" decoding="async">
         </div>
       </div>
 
       <div class="col-lg-6 order-1 order-lg-2">
-        <h2 class="ab-h2"><?= e(setting('about_whoweare_title', 'Who We Are')) ?></h2>
-        <p class="ab-lead">
-          <?= e(setting('about_whoweare_text', 'We build practical business solutions for jewellery retailers, wholesalers, manufacturers and growing jewellery enterprises.')) ?>
+        <h2 class="ab-h2">2. Who We Are</h2>
+        <p class="ab-lead mb-3">
+          GoldMatrix Software FZE LLC is a jewellery software company based in Ajman, UAE. Our team brings more than 15 years of experience with jewellery-business workflows.
+        </p>
+        <p class="ab-lead mb-0">
+          We built GoldMatrix for a trade with specific needs: metal weight, purity, wastage, making charges and detailed stock records. The platform is designed to help businesses manage these details alongside their daily operations.
         </p>
       </div>
 
@@ -570,147 +579,134 @@ $ctaBg = setting('about_cta_bg_image', 'https://images.unsplash.com/photo-151556
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     3. OUR PURPOSE
+     3. OUR JOURNEY
 ══════════════════════════════════════════════════ -->
-<section class="sec-light" id="our-purpose">
+<section class="sec-light" id="our-journey">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
     <div class="row align-items-center g-5">
-      
       <div class="col-lg-6">
-        <h2 class="ab-h2"><?= e(setting('about_purpose_title', 'Our Purpose')) ?></h2>
-        <p class="ab-lead">
-          <?= e(setting('about_purpose_text', 'To make complex jewellery business operations simpler, more accurate and easier to manage.')) ?>
+        <h2 class="ab-h2">3. Our Journey</h2>
+        <p class="ab-lead mb-3">
+          GoldMatrix began with a clear goal: create billing software that understands jewellery products and pricing. As businesses needed more connected tools, the platform grew to include inventory, customer orders, production, metal accounting and reporting.
+        </p>
+        <p class="ab-lead mb-0">
+          Product development has included barcode tagging, weighing-scale integration, RFID stock counting, cloud access, mobile tools and live gold and silver rates. GoldMatrix Software FZE LLC was established in Ajman in 2026.
         </p>
       </div>
-
       <div class="col-lg-6">
         <div class="ab-img-wrapper">
-          <img src="<?= e(setting('about_purpose_image', 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=1000&auto=format&fit=crop&q=80')) ?>" alt="Jewellery Business Operations & Retail Integration" class="ab-img-fluid" loading="lazy" decoding="async">
+          <img src="<?= e(setting('about_purpose_image', 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix Software Evolution" class="ab-img-fluid" loading="lazy" decoding="async">
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     4. OUR JOURNEY (HORIZONTAL TIMELINE)
+     4. OUR INDUSTRY EXPERTISE
 ══════════════════════════════════════════════════ -->
-<section class="sec-white" id="our-journey">
+<section class="sec-white" id="industry-expertise">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
-    <div class="text-center mb-4">
-      <h2 class="ab-h2"><?= e(setting('about_journey_title', 'Our Journey')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 750px;">
-        <?= e(setting('about_journey_text', 'Our journey is shaped by continuous experience, customer relationships and a deep understanding of jewellery business operations.')) ?>
-      </p>
-    </div>
-
-    <div class="timeline-track-wrap">
-      <?php foreach ($journeyItems as $j): ?>
-        <div class="timeline-step-card">
-          <div class="timeline-step-num"><?= e($j['phase'] ?? 'PHASE') ?></div>
-          <h3 class="timeline-step-title"><?= e($j['title'] ?? '') ?></h3>
-          <p class="timeline-step-desc"><?= e($j['desc'] ?? '') ?></p>
-        </div>
-      <?php endforeach; ?>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════
-     5. WHAT WE DO (REAL SOFTWARE SHOWCASE)
-══════════════════════════════════════════════════ -->
-<section class="sec-light" id="what-we-do">
-  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
-    <div class="text-center mb-4">
-      <h2 class="ab-h2"><?= e(setting('about_whatwedo_title', 'What We Do')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 750px;">
-        <?= e(setting('about_whatwedo_text', 'We provide connected business solutions covering the key operations of modern jewellery businesses.')) ?>
-      </p>
-    </div>
-
-    <div class="software-collage-box text-center">
-      <div class="software-chip-row">
-        <div class="software-chip"><i class="bi bi-speedometer2"></i> Live Rates &amp; Dashboards</div>
-        <div class="software-chip"><i class="bi bi-cart-check"></i> POS &amp; Billing</div>
-        <div class="software-chip"><i class="bi bi-boxes"></i> Inventory &amp; RFID</div>
-        <div class="software-chip"><i class="bi bi-gear"></i> Manufacturing &amp; Jobwork</div>
-        <div class="software-chip"><i class="bi bi-calculator"></i> Accounting &amp; Tax</div>
-        <div class="software-chip"><i class="bi bi-graph-up"></i> BI Reports &amp; Analytics</div>
-        <div class="software-chip"><i class="bi bi-translate"></i> Multi-Language Support</div>
-      </div>
-
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <img src="<?= e(setting('about_whatwedo_image', '/uploads/homepage/hp_6a9207ee140eb.png')) ?>" alt="GoldMatrix Jewellery ERP Software Suite" class="software-preview-img" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop&q=80'">
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════
-     6. OUR CORE FEATURES & ERP MODULES (10 MODULES)
-══════════════════════════════════════════════════ -->
-<section class="sec-white" id="our-features">
-  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
     <div class="text-center mb-5">
-      <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background: rgba(220, 148, 35, 0.1); border: 1px solid rgba(220, 148, 35, 0.25); color: var(--ab-gold); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">
-        <i class="bi bi-stars"></i>
-        <span>10 Core ERP Modules</span>
-      </div>
-      <h2 class="ab-h2"><?= e(setting('about_solutions_title', 'Our Features & Core Modules')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 780px;">
-        <?= e(setting('about_solutions_text', 'An integrated ERP architecture designed exclusively for jewellery commerce — spanning real-time market rates, workshop loss tracking, RFID inventory, and native multi-language internationalization.')) ?>
-      </p>
+      <h2 class="ab-h2">4. Our Industry Expertise</h2>
     </div>
 
     <div class="row g-4">
-      <?php foreach ($solutionsItems as $sol): ?>
+      <?php
+      $expertiseCards = [
+        ['bi-shop', 'Retail and Showrooms', 'GoldMatrix jewellery POS software supports billing with product weight, purity, gold rates, making charges and stone values. Businesses can also record old-gold exchanges and track showroom stock.'],
+        ['bi-truck', 'Wholesale', 'Wholesalers can manage bulk billing, party accounts, cash and metal balances, credit and outstanding payments.'],
+        ['bi-hammer', 'Manufacturing', 'Production tools help teams record metal issued to karigars, returned metal, jobwork stages, wastage and labour charges.'],
+        ['bi-heart', 'Customer Relationship Management', 'CRM tools help organise customer profiles, purchase history, preferences and outstanding orders. Loyalty points and customer messages depend on the selected setup.'],
+        ['bi-bank', 'Gold Loan and Pawn (Girvi)', 'GoldMatrix girvi software helps record pledged items and manage related interest, repayment, renewal and due-date information.'],
+      ];
+      foreach ($expertiseCards as $ec): ?>
         <div class="col-lg-4 col-md-6">
-          <div class="sol-clean-card">
-            <div class="sol-icon-box">
-              <i class="bi <?= e($sol['icon'] ?? 'bi-gem') ?>"></i>
-            </div>
+          <div class="sol-clean-card h-100">
+            <div class="sol-icon-box"><i class="bi <?= $ec[0] ?>"></i></div>
             <div>
-              <h3 class="sol-card-title"><?= e($sol['title'] ?? '') ?></h3>
-              <p class="sol-card-text"><?= e($sol['desc'] ?? '') ?></p>
+              <h3 class="sol-card-title"><?= $ec[1] ?></h3>
+              <p class="sol-card-text"><?= $ec[2] ?></p>
             </div>
           </div>
         </div>
       <?php endforeach; ?>
     </div>
-
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     7. HOW WE WORK (3 SIMPLE STEPS)
+     5. OUR PLATFORM — GOLDMATRIX JEWELLERY ERP
 ══════════════════════════════════════════════════ -->
-<section class="sec-light" id="how-we-work">
+<section class="sec-light" id="our-platform">
+  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
+    <div class="text-center mb-5">
+      <h2 class="ab-h2">5. Our Platform — GoldMatrix Jewellery ERP</h2>
+      <p class="ab-lead mx-auto" style="max-width: 780px;">
+        GoldMatrix ERP connects key jewellery-business workflows through modules for:
+      </p>
+    </div>
+
+    <div class="row g-3 justify-content-center mb-4">
+      <?php
+      $platformModules = [
+        ['bi-speedometer2', 'Dashboard and live rates', '/features/dashboard-live-rates'],
+        ['bi-box-seam', 'Business opening and financial ledgers', '/features/business-opening'],
+        ['bi-currency-exchange', 'Operations and metal accounting', '/features/operations'],
+        ['bi-hammer', 'Order and production management', '/features/order-management'],
+        ['bi-file-earmark-bar-graph', 'Financial statements and report analysis', '/features/financial-statement'],
+        ['bi-boxes', 'Employee and stock management', '/features/stock-management'],
+        ['bi-gear-fill', 'Settings and administration', '/features/settings-admin'],
+      ];
+      foreach ($platformModules as $pm): ?>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <a href="<?= $pm[2] ?>" class="benefit-clean-card d-block text-decoration-none h-100">
+            <h3 class="benefit-title mb-0" style="font-size: 15px;">
+              <i class="bi <?= $pm[0] ?>"></i>
+              <span><?= $pm[1] ?></span>
+            </h3>
+          </a>
+        </div>
+      <?php endforeach; ?>
+    </div>
+
+    <p class="ab-lead text-center mx-auto mb-0" style="max-width: 820px; font-size: 15px;">
+      When a sale or order is recorded, related stock and business records can be updated within the system. Available workflows depend on the modules and configuration selected for each business.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     6. HOW WE WORK
+══════════════════════════════════════════════════ -->
+<section class="sec-white" id="how-we-work">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
     <div class="row align-items-center g-5">
       
       <div class="col-lg-6">
-        <h2 class="ab-h2"><?= e(setting('about_howwework_title', 'How We Work')) ?></h2>
-        <p class="ab-lead mb-4">
-          <?= e(setting('about_howwework_text', 'A structured, customer-first approach to deploying software that fits your operations.')) ?>
-        </p>
+        <h2 class="ab-h2 mb-4">6. How We Work</h2>
 
-        <?php foreach ($howWeWorkSteps as $step): ?>
-          <div class="work-step-row">
-            <div class="work-step-num"><?= e($step['num'] ?? '') ?></div>
-            <div>
-              <h3 class="work-step-title"><?= e($step['title'] ?? '') ?></h3>
-              <p class="work-step-desc"><?= e($step['desc'] ?? '') ?></p>
-            </div>
+        <div class="work-step-row">
+          <div class="work-step-num">1</div>
+          <div>
+            <h3 class="work-step-title">Understand Your Business</h3>
+            <p class="work-step-desc">We discuss your business type, branches, current processes and priorities. A product demo can show relevant workflows before you decide on a setup.</p>
           </div>
-        <?php endforeach; ?>
+        </div>
+        <div class="work-step-row">
+          <div class="work-step-num">2</div>
+          <div>
+            <h3 class="work-step-title">Set Up the Software</h3>
+            <p class="work-step-desc">Configuration may include items, purities, rates, branches and user permissions. Data migration and staff training can be discussed as part of your implementation plan.</p>
+          </div>
+        </div>
+        <div class="work-step-row">
+          <div class="work-step-num">3</div>
+          <div>
+            <h3 class="work-step-title">Provide Support</h3>
+            <p class="work-step-desc">Customers can contact the team through the support channels available under their service arrangement. Ask which channels, response times and updates are included in your plan.</p>
+          </div>
+        </div>
       </div>
 
       <div class="col-lg-6">
@@ -724,125 +720,85 @@ $ctaBg = setting('about_cta_bg_image', 'https://images.unsplash.com/photo-151556
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     8. BUILT FOR JEWELLERY BUSINESSES (4-IMAGE GRID)
+     7. OUR TEAM
 ══════════════════════════════════════════════════ -->
-<section class="sec-white" id="built-for-jewellery">
+<section class="sec-light" id="our-team">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
     <div class="text-center mb-5">
-      <h2 class="ab-h2"><?= e(setting('about_builtfor_title', 'Built for Jewellery Businesses')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 750px;">
-        <?= e(setting('about_builtfor_text', 'Our solutions are designed around the unique requirements of jewellery retail, wholesale, manufacturing and business operations.')) ?>
+      <h2 class="ab-h2">7. Our Team</h2>
+      <p class="ab-lead mx-auto" style="max-width: 780px;">
+        GoldMatrix brings together people working across software, jewellery workflows, implementation, sales and customer support. The implementation team helps with configuration and onboarding, while the sales team arranges demos and discusses suitable solutions.
       </p>
     </div>
 
-    <div class="row g-4">
-      <?php foreach ($builtForItems as $bf): ?>
-        <div class="col-lg-3 col-md-6">
-          <div class="quad-grid-card">
-            <img src="<?= e($bf['img'] ?? '') ?>" alt="<?= e($bf['title'] ?? '') ?>" class="quad-grid-img" loading="lazy" decoding="async">
-            <div class="quad-grid-caption">
-              <h3 class="quad-grid-title"><?= e($bf['title'] ?? '') ?></h3>
-              <p class="quad-grid-desc"><?= e($bf['desc'] ?? '') ?></p>
-            </div>
-          </div>
-        </div>
-      <?php endforeach; ?>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════
-     9. WHY GOLDMATRIX (6 BENEFIT CARDS)
-══════════════════════════════════════════════════ -->
-<section class="sec-light" id="why-goldmatrix">
-  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
-    <div class="text-center mb-5">
-      <h2 class="ab-h2"><?= e(setting('about_why_title', 'Why GoldMatrix')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 750px;">
-        <?= e(setting('about_why_text', 'Engineered specifically for the demands and operational integrity of the jewellery industry.')) ?>
-      </p>
-    </div>
-
-    <div class="row g-4">
-      <?php foreach ($whyItems as $why): ?>
+    <div class="row g-4 justify-content-center">
+      <?php
+      $teamMembers = [
+        ['S', 'Sweekar', 'Sales Manager'],
+        ['S', 'Shreya', 'Sales Executive'],
+        ['R', 'Rakesh', 'Manager'],
+      ];
+      foreach ($teamMembers as $tm): ?>
         <div class="col-lg-4 col-md-6">
-          <div class="benefit-clean-card">
-            <h3 class="benefit-title">
-              <i class="bi <?= e($why['icon'] ?? 'bi-check2-circle') ?>"></i>
-              <span><?= e($why['title'] ?? '') ?></span>
-            </h3>
-            <p class="benefit-text"><?= e($why['desc'] ?? '') ?></p>
+          <div class="benefit-clean-card text-center py-4">
+            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 64px; height: 64px; background: rgba(245, 158, 11, 0.14); color: #D97706; font-size: 22px;">
+              <?= $tm[0] ?>
+            </div>
+            <h3 class="h5 fw-bold text-dark mb-1"><?= $tm[1] ?></h3>
+            <p class="text-muted mb-0" style="font-size: 14px; font-weight: 600;"><?= $tm[2] ?></p>
           </div>
         </div>
       <?php endforeach; ?>
     </div>
-
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     10. WHO WE SERVE
+     8. WHY CHOOSE GOLDMATRIX
 ══════════════════════════════════════════════════ -->
-<section class="sec-white" id="who-we-serve">
-  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    
-    <div class="text-center mb-5">
-      <h2 class="ab-h2"><?= e(setting('about_whoweserve_title', 'Who We Serve')) ?></h2>
-      <p class="ab-lead mx-auto" style="max-width: 750px;">
-        <?= e(setting('about_whoweserve_text', 'From individual jewellery businesses to growing enterprises, GoldMatrix supports different stages of the jewellery business.')) ?>
+<section class="sec-white" id="why-goldmatrix">
+  <div class="container-fluid px-3 px-xl-5" style="max-width: 1000px;">
+    <div class="text-center">
+      <h2 class="ab-h2 mb-3">8. Why Choose GoldMatrix</h2>
+      <p class="ab-lead mb-3">
+        GoldMatrix is designed around jewellery work, including metal weight, purity, wastage, making charges and stones. Its connected modules help businesses manage retail, wholesale, manufacturing, customer and stock workflows in one platform.
+      </p>
+      <p class="ab-lead mb-0">
+        Businesses can discuss configuration, training, support and multi-branch requirements with the team before choosing a plan.
       </p>
     </div>
-
-    <div class="row g-3 justify-content-center">
-      <?php foreach ($whoWeServeItems as $ws): ?>
-        <div class="col-lg-2 col-md-4 col-6">
-          <div class="serve-chip-card">
-            <i class="bi <?= e($ws['icon'] ?? 'bi-building') ?> serve-icon"></i>
-            <h3 class="serve-name"><?= e($ws['title'] ?? '') ?></h3>
-            <p class="serve-desc"><?= e($ws['desc'] ?? '') ?></p>
-          </div>
-        </div>
-      <?php endforeach; ?>
-    </div>
-
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     11. GLOBAL PRESENCE
+     9. GLOBAL PRESENCE
 ══════════════════════════════════════════════════ -->
 <section class="sec-light" id="global-presence">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
     <div class="row align-items-center g-5">
       
       <div class="col-lg-6">
-        <h2 class="ab-h2"><?= e(setting('about_global_title', 'Global Presence')) ?></h2>
+        <h2 class="ab-h2">9. Global Presence</h2>
+        <p class="ab-lead mb-3">
+          GoldMatrix is based in Ajman, UAE, and serves jewellery businesses in the UAE, GCC and international markets. The platform supports English, Arabic and Hindi, with multi-currency options for international operations.
+        </p>
         <p class="ab-lead mb-4">
-          <?= e(setting('about_global_text', 'GoldMatrix is built with an international outlook to support jewellery businesses across different markets and business environments.')) ?>
+          Contact the GoldMatrix team to confirm available support channels, currency options and setup requirements for your location.
         </p>
 
         <div class="hub-capsule">
           <div class="hub-capsule-badge">INTERNATIONAL HEADQUARTERS</div>
-          <h3 class="hub-capsule-title">Sharjah, UAE</h3>
-          <p class="hub-capsule-desc"><?= e(setting('contact_uae_address', 'Shop No. 25/A, Central Gold Souq Block No. 8, Al Majaz -1 King Faisal Road - Sharjah, UAE')) ?></p>
-        </div>
-
-        <div class="hub-capsule">
-          <div class="hub-capsule-badge">DEVELOPMENT &amp; TECH HUB</div>
-          <h3 class="hub-capsule-title">Maharashtra, India</h3>
-          <p class="hub-capsule-desc"><?= e(setting('contact_india_address', 'India, 01/A, Hingna Rd, M.I.D.C, Maharashtra - 440022')) ?></p>
+          <h3 class="hub-capsule-title">Ajman, UAE</h3>
+          <p class="hub-capsule-desc"><?= e(setting('contact_uae_address', 'Conqueror Tower - Al Ittihad St - near Galleria Mall - Ajman Industrial 1 - Ajman - United Arab Emirates')) ?></p>
         </div>
       </div>
 
       <div class="col-lg-6">
         <div class="global-map-box">
           <i class="bi bi-globe-americas text-warning display-3 mb-3 d-inline-block"></i>
-          <h3 class="h4 fw-bold text-white mb-2">Connected Across Key Jewellery Markets</h3>
+          <h3 class="h4 fw-bold text-white mb-2">UAE, GCC &amp; International Markets</h3>
           <p class="text-white-50 fs-14 mb-0">
-            <?= e(setting('about_global_markets', 'UAE • India • Hong Kong • Singapore • United Kingdom • GCC')) ?>
+            English • Arabic • Hindi &nbsp;|&nbsp; Multi-Currency ERP
           </p>
         </div>
       </div>
@@ -852,42 +808,46 @@ $ctaBg = setting('about_cta_bg_image', 'https://images.unsplash.com/photo-151556
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     12. OUR COMMITMENT
+     10. OUR VISION AND MISSION
 ══════════════════════════════════════════════════ -->
-<section class="sec-white" id="our-commitment">
-  <div class="container-fluid px-3 px-xl-5" style="max-width: 1300px;">
-    <div class="row align-items-center g-5">
-      
-      <div class="col-lg-6">
-        <div class="ab-img-wrapper">
-          <img src="<?= e(setting('about_commitment_image', 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1000&auto=format&fit=crop&q=80')) ?>" alt="GoldMatrix Team Long-term Partnership" class="ab-img-fluid" loading="lazy" decoding="async">
+<section class="sec-white" id="vision-mission">
+  <div class="container-fluid px-3 px-xl-5" style="max-width: 1100px;">
+    <div class="text-center mb-5">
+      <h2 class="ab-h2">10. Our Vision and Mission</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="benefit-clean-card h-100 p-4">
+          <h3 class="benefit-title mb-2"><i class="bi bi-eye-fill"></i> <span>Our Vision</span></h3>
+          <p class="benefit-text mb-0">To help jewellery businesses of different sizes use technology to manage their work with greater clarity and control.</p>
         </div>
       </div>
-
-      <div class="col-lg-6">
-        <h2 class="ab-h2"><?= e(setting('about_commitment_title', 'Our Commitment')) ?></h2>
-        <p class="ab-lead">
-          <?= e(setting('about_commitment_text', 'We focus on reliable solutions, continuous improvement and long-term relationships with the businesses we serve.')) ?>
-        </p>
+      <div class="col-md-6">
+        <div class="benefit-clean-card h-100 p-4">
+          <h3 class="benefit-title mb-2"><i class="bi bi-compass-fill"></i> <span>Our Mission</span></h3>
+          <p class="benefit-text mb-0">To build practical jewellery software and help customers understand how it can support their business workflows as their needs change.</p>
+        </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════
-     13. FINAL CTA (LET'S GROW TOGETHER)
+     FINAL CTA (EXPLORE GOLDMATRIX)
 ══════════════════════════════════════════════════ -->
 <section class="sec-final-cta">
-  <div class="container" style="max-width: 850px;">
-    <h2 class="ab-h1 mb-3"><?= e(setting('about_cta_title', 'Let\'s Grow Together')) ?></h2>
+  <div class="container" style="max-width: 900px;">
+    <h2 class="ab-h1 mb-3">Explore GoldMatrix</h2>
     <p class="ab-lead ab-lead-dark mb-4 mx-auto" style="max-width: 700px;">
-      <?= e(setting('about_cta_desc', 'Discover how GoldMatrix can help simplify your jewellery business and bring greater control to your daily operations.')) ?>
+      See how GoldMatrix may fit your jewellery business.
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3">
       <button type="button" class="btn-ab-gold" data-bs-toggle="modal" data-bs-target="#bookDemoModal">
-        <span><?= e(setting('about_cta_btn1_text', 'Book a Free Demo')) ?></span>
+        <span>Book a Free Demo</span>
         <i class="bi bi-arrow-right"></i>
+      </button>
+      <button type="button" class="btn-ab-outline" data-bs-toggle="modal" data-bs-target="#bookDemoModal">
+        <span>Start a 30-Day Free Trial</span>
       </button>
       <a href="https://wa.me/<?= preg_replace('/[^0-9]/', '', setting('about_cta_whatsapp', '971502743168')) ?>?text=Hello%20GoldMatrix%20Team%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20Jewellery%20ERP%20software." target="_blank" class="btn-ab-outline">
         <i class="bi bi-whatsapp text-success me-1"></i>

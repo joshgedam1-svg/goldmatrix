@@ -498,8 +498,11 @@ $hasTabs = !empty($mod['tabs']);
         CORE CAPABILITIES
       </div>
       <h2 class="clust-sec-h2">
-        Engineered Specifically for <?= e($mod['title']) ?>
+        <?= e($mod['core_heading'] ?? ('Engineered Specifically for ' . $mod['title'])) ?>
       </h2>
+      <?php if (!empty($mod['core_desc'])): ?>
+        <p class="text-muted mt-3 mb-0 mx-auto" style="max-width: 760px; font-size: 15px; line-height: 1.65;"><?= e($mod['core_desc']) ?></p>
+      <?php endif; ?>
     </div>
 
     <?php if ($hasTabs): ?>
@@ -667,7 +670,7 @@ $hasTabs = !empty($mod['tabs']);
         FREQUENTLY ASKED QUESTIONS
       </div>
       <h2 class="h3 fw-bold text-dark">
-        Questions About <?= e($mod['title']) ?>
+        <?= e($mod['faq_heading'] ?? ('Questions About ' . $mod['title'])) ?>
       </h2>
     </div>
 
@@ -735,17 +738,17 @@ $hasTabs = !empty($mod['tabs']);
 <section class="clust-bottom-cta">
   <div class="container" style="max-width: 850px;">
     <h2 class="clust-bottom-cta-h2">
-      Ready to Experience <?= e($mod['title']) ?> in Action?
+      <?= e($mod['cta_heading'] ?? ('Ready to Experience ' . $mod['title'] . ' in Action?')) ?>
     </h2>
     <p class="clust-bottom-cta-p">
-      Join 1,500+ jewellery businesses who have simplified operations and eliminated errors with GoldMatrix ERP.
+      <?= e($mod['cta_desc'] ?? 'See how GoldMatrix ERP can support your jewellery business. Book a personalised demo.') ?>
     </p>
     <div class="d-flex flex-wrap justify-content-center gap-3">
       <a href="#bookDemoModal" data-bs-toggle="modal" data-bs-target="#bookDemoModal" class="btn btn-warning text-dark fw-bold px-4 py-3">
-        <i class="bi bi-calendar-check-fill me-1"></i> Request Free 1-on-1 Demo
+        <i class="bi bi-calendar-check-fill me-1"></i> <?= e($mod['cta_btn1'] ?? 'Request a Free One-on-One Demo') ?>
       </a>
       <a href="https://wa.me/971502743168?text=Hello%20GoldMatrix%20Team%2C%20I%20would%20like%20a%20demo%20of%20<?= urlencode($mod['title'] ?? 'ERP') ?>" target="_blank" class="btn btn-outline-light fw-semibold px-4 py-3">
-        <i class="bi bi-whatsapp text-success me-1"></i> Contact via WhatsApp
+        <i class="bi bi-whatsapp text-success me-1"></i> <?= e($mod['cta_btn2'] ?? 'Contact GoldMatrix via WhatsApp') ?>
       </a>
     </div>
   </div>

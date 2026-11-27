@@ -499,25 +499,29 @@ $heroStyleClass = 'bg-theme-' . ($hero_bg_style ?? 'dark');
     </div>
 
     <div class="row g-4">
-      <?php if (!empty($map_uae_embed)): ?>
-      <div class="col-lg-6">
+      <?php if (!empty($map_uae_embed)): 
+        $uaeEmbedSrc = $map_uae_embed;
+        if (preg_match('/src=["\']([^"\']+)["\']/i', $uaeEmbedSrc, $m)) { $uaeEmbedSrc = $m[1]; }
+        $uaeMapOpenLink = !empty($map_uae_link) ? $map_uae_link : ('https://maps.google.com/?q=' . urlencode($uae_office['address'] ?? 'Conqueror Tower - Al Ittihad St - near Galleria Mall - Ajman Industrial 1 - Ajman - United Arab Emirates'));
+      ?>
+      <div class="<?= !empty($map_india_embed) ? 'col-lg-6' : 'col-12' ?>">
         <div class="map-frame-box p-3 h-100">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <div>
               <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fs-11 fw-bold">UAE HEADQUARTERS</span>
-              <div class="fw-bold text-dark fs-14 mt-1">Sharjah Gold Souq Technology Center</div>
+              <div class="fw-bold text-dark fs-14 mt-1"><?= e($map_uae_title ?? 'Conqueror Tower, Ajman UAE') ?></div>
             </div>
-            <a href="https://maps.google.com/?q=Central+Gold+Souq+Sharjah" target="_blank" class="btn btn-sm btn-light border fs-12 fw-semibold">
+            <a href="<?= e($uaeMapOpenLink) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-light border fs-12 fw-semibold">
               <i class="bi bi-box-arrow-up-right me-1"></i> Open in Maps
             </a>
           </div>
-          <iframe src="<?= e($map_uae_embed) ?>" width="100%" height="320" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe src="<?= e($uaeEmbedSrc) ?>" width="100%" height="320" style="border:0; border-radius:8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
       <?php endif; ?>
 
       <?php if (!empty($map_india_embed)): ?>
-      <div class="col-lg-6">
+      <div class="<?= !empty($map_india_embed) ? 'col-lg-6' : 'col-12' ?>">
         <div class="map-frame-box p-3 h-100">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <div>

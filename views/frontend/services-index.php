@@ -144,16 +144,21 @@ require __DIR__ . '/partials/header.php';
   <div class="container" style="max-width: 1100px;">
     
     <div class="srv-dir-eyebrow">
-      <i class="bi bi-grid-fill"></i> ENTERPRISE JEWELLERY ERP SUITE
+      <i class="bi bi-grid-fill"></i> JEWELLERY ERP SOLUTIONS
     </div>
 
     <h1 class="srv-dir-h1">
-      Specialized Solutions Built for Every Sector of Jewellery
+      Jewellery ERP Solutions for Retail, Manufacturing &amp; Wholesale
     </h1>
 
-    <p class="srv-dir-sub">
-      From single-showroom retail POS to multi-factory manufacturing operations and international bullion trading, GoldMatrix powers your entire business on a unified, real-time cloud platform.
+    <p class="srv-dir-sub mb-4">
+      GoldMatrix provides jewellery ERP solutions for retailers, manufacturers, wholesalers and bullion businesses. Explore software for showroom billing, production and jobwork, wholesale trading, inventory audits, digital catalogues and financial workflows. Each solution is designed around jewellery-business processes, with features depending on the selected modules and configuration.
     </p>
+
+    <a href="#solutions-grid" class="btn btn-warning text-dark fw-bold px-4 py-3">
+      <span>Explore GoldMatrix Solutions</span>
+      <i class="bi bi-arrow-down ms-1"></i>
+    </a>
 
   </div>
 </section>
@@ -161,28 +166,81 @@ require __DIR__ . '/partials/header.php';
 <!-- ══════════════════════════════════════════════════
      SERVICES GRID (6 CORE PILLARS)
 ══════════════════════════════════════════════════ -->
-<section class="srv-dir-grid-sec">
+<section class="srv-dir-grid-sec" id="solutions-grid">
   <div class="container-fluid px-3 px-xl-5" style="max-width: 1440px;">
     
+    <div class="text-center mb-5">
+      <h2 class="h2 fw-bold text-dark mb-3">Jewellery Software Solutions for Different Business Needs</h2>
+      <p class="text-muted mx-auto" style="max-width: 760px; font-size: 15.5px; line-height: 1.65;">
+        Choose the GoldMatrix solution that matches your business workflow. The available features, integrations and market-specific settings can be reviewed in a product demonstration.
+      </p>
+    </div>
+
+    <?php
+    $serviceOverrides = [
+      'jewelry-retail-pos-software' => [
+        'category' => 'Retail POS & Billing Automation',
+        'title'    => 'Jewellery Retail POS and Showroom Management',
+        'desc'     => 'Manage showroom billing with tools for live gold-rate valuation, purity calculations, sales estimates and jewellery transactions. GoldMatrix helps bring counter billing and related business records into the jewellery ERP workflow. Confirm the supported billing options and setup requirements for your store.',
+        'cta'      => 'Explore Retail POS',
+      ],
+      'jewelry-manufacturing-software' => [
+        'category' => 'Manufacturing & Jobwork Management',
+        'title'    => 'Jewellery Manufacturing Software',
+        'desc'     => 'Record production workflows such as metal issue and receipt, jobwork slips, stone setting and production payroll. GoldMatrix helps teams keep production information organised across the configured stages of a jewellery job.',
+        'cta'      => 'Explore Manufacturing',
+      ],
+      'wholesale-bullion-management' => [
+        'category' => 'Wholesale & Bullion Operations',
+        'title'    => 'Wholesale Jewellery & Bullion Trading ERP',
+        'desc'     => 'Manage wholesale orders, bullion transactions, metal-rate fixing, inter-branch stock transfers and business-party ledgers. GoldMatrix brings these wholesale workflows together so teams can review order and account information in one system.',
+        'cta'      => 'Explore Wholesale & Bullion',
+      ],
+      'rfid-jewelry-automation' => [
+        'category' => 'Inventory & RFID Technology',
+        'title'    => 'RFID and Barcode Jewellery Inventory',
+        'desc'     => 'Use compatible RFID and barcode tools to scan tagged jewellery and compare scan results with inventory records. This can support stock audits across counters, trays and storage locations. Audit speed and results depend on the tags, readers, stock setup and scanning process.',
+        'cta'      => 'Explore Inventory & RFID',
+      ],
+      'jewelry-ecommerce-catalog' => [
+        'category' => 'Online Showroom & Catalogue',
+        'title'    => 'Jewellery E-Commerce, Digital Catalogue & Mobile App',
+        'desc'     => 'Present jewellery items in a digital catalogue with product details and images. Share collections through supported channels such as WhatsApp, and review available online-store connections and stock-sync options for your configuration.',
+        'cta'      => 'Explore Digital Catalogue',
+      ],
+      'jewelry-accounting-gst-software' => [
+        'category' => 'Accounting & Financial Management',
+        'title'    => 'Jewellery Billing, Accounting & Financial Workflows',
+        'desc'     => 'Manage tax invoices, dual-metal accounting, profit-and-loss statements and financial reports through configured GoldMatrix workflows. E-invoicing, E-Way bill and other tax-related functions depend on the market, applicable requirements and selected configuration. Confirm availability for your location before choosing a setup.',
+        'cta'      => 'Explore Accounting & Financial Management',
+      ],
+    ];
+    ?>
+
     <div class="row g-4">
-      <?php foreach ($services as $srv): ?>
+      <?php foreach ($services as $srv):
+        $ov = $serviceOverrides[$srv['slug']] ?? null;
+        $cardCategory = $ov['category'] ?? $srv['category'];
+        $cardTitle    = $ov['title']    ?? $srv['title'];
+        $cardDesc     = $ov['desc']     ?? $srv['hero_subtitle'];
+        $cardCta      = $ov['cta']      ?? 'Explore Solution';
+      ?>
         <div class="col-lg-4 col-md-6">
           <a href="/services/<?= e($srv['slug']) ?>" class="srv-dir-card-item">
             
             <div class="srv-dir-img-box">
-              <img src="<?= e($srv['hero_image']) ?>" alt="<?= e($srv['title']) ?>" class="srv-dir-img" loading="lazy">
+              <img src="<?= e($srv['hero_image']) ?>" alt="<?= e($cardTitle) ?>" class="srv-dir-img" loading="lazy">
               <div class="srv-dir-badge-pill"><?= e($srv['badge']) ?></div>
             </div>
 
             <div class="srv-dir-card-body">
-              <div class="text-uppercase fw-bold fs-11 text-muted mb-1" style="letter-spacing:1px;"><?= e($srv['category']) ?></div>
-              <h3 class="srv-dir-card-title"><?= e($srv['title']) ?></h3>
-              <p class="srv-dir-card-desc"><?= e($srv['hero_subtitle']) ?></p>
+              <div class="text-uppercase fw-bold fs-11 text-muted mb-1" style="letter-spacing:1px;"><?= e($cardCategory) ?></div>
+              <h3 class="srv-dir-card-title"><?= e($cardTitle) ?></h3>
+              <p class="srv-dir-card-desc"><?= e($cardDesc) ?></p>
 
               <div class="srv-dir-card-footer">
-                <span class="badge bg-light text-dark border fs-11 px-2 py-1">Enterprise Ready</span>
                 <span class="srv-dir-card-action">
-                  <span>Explore Solution</span>
+                  <span><?= e($cardCta) ?></span>
                   <i class="bi bi-arrow-right"></i>
                 </span>
               </div>
@@ -193,6 +251,26 @@ require __DIR__ . '/partials/header.php';
       <?php endforeach; ?>
     </div>
 
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     BOTTOM CTA
+══════════════════════════════════════════════════ -->
+<section style="background: #0F172A; padding: 75px 5%; color: #FFFFFF; text-align: center; border-top: 1px solid #1E293B;">
+  <div class="container" style="max-width: 850px;">
+    <h2 class="h2 fw-bold text-white mb-3">See Which Jewellery ERP Solution Fits Your Business</h2>
+    <p class="mb-4 mx-auto" style="color: #94A3B8; max-width: 680px; font-size: 15.5px; line-height: 1.7;">
+      Tell us whether you manage a showroom, wholesale operation, manufacturing workflow or multiple business functions. The GoldMatrix team can demonstrate relevant solutions and discuss the configuration your business may need.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#bookDemoModal" data-bs-toggle="modal" data-bs-target="#bookDemoModal" class="btn btn-warning text-dark fw-bold px-4 py-3">
+        <i class="bi bi-calendar-check-fill me-1"></i> Book a Free Demo
+      </a>
+      <a href="/contact" class="btn btn-outline-light fw-semibold px-4 py-3">
+        <i class="bi bi-envelope me-1"></i> Contact GoldMatrix
+      </a>
+    </div>
   </div>
 </section>
 

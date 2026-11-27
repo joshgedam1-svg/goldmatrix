@@ -416,9 +416,11 @@ $slides = !empty($hero_slides) ? $hero_slides : [
               <?php endif; ?>
 
               <div class="d-flex align-items-center flex-wrap gap-3 pt-1 gm-sol-action-row">
-                <span class="text-secondary fs-12 d-inline-flex align-items-center gap-1">
-                  <i class="bi bi-whatsapp text-success"></i> Direct WhatsApp Ready
-                </span>
+                <a href="https://wa.me/971502743168?text=Hi+GoldMatrix,+I+want+to+know+more+about+Digital+Jewellery+Catalogue." target="_blank" rel="noopener" class="btn btn-success fw-bold px-4 py-2 d-inline-flex align-items-center gap-2" style="border-radius: 50px; background: #16A34A; border-color: #16A34A; box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);">
+                  <i class="bi bi-whatsapp"></i>
+                  <span>Direct WhatsApp Ready</span>
+                  <i class="bi bi-arrow-right"></i>
+                </a>
               </div>
             </div>
           </div>
@@ -1191,7 +1193,7 @@ if (!empty($renderCountriesList)):
 
   <style>
   .countries-slide-track {
-    animation: slideCountriesMarquee 130s linear infinite !important;
+    animation: slideCountriesMarquee 800s linear infinite !important;
   }
   .countries-slide-track:hover {
     animation-play-state: paused !important;
@@ -1735,7 +1737,7 @@ if (!empty($renderCountriesList)):
     <h2 style="font-family:var(--gm-font-display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#FFFFFF;line-height:1.2;margin-bottom:16px;">
       Ready to Transform Your <span style="color:#FBBF24;">Jewellery Business?</span>
     </h2>
-    <p style="font-size:15.5px;color:#94A3B8;max-width:580px;margin:0 auto 36px;line-height:1.7;">Join 1,500+ jewellery businesses across 12+ countries who trust GoldMatrix ERP. Get your personalized free demo today — no commitment required.</p>
+    <p style="font-size:15.5px;color:#94A3B8;max-width:580px;margin:0 auto 36px;line-height:1.7;">See how GoldMatrix ERP can support your jewellery business. Book a personalised demo to explore workflows that fit your operation.</p>
 
     <!-- Stats Row -->
     <div style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:36px;">

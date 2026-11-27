@@ -14,7 +14,7 @@ $router->get('/solutions/jewellery-manufacturing', [FrontendController::class, '
 
 // ── FEATURES ──
 $router->get('/features',                          [FrontendController::class, 'features']);
-$router->get('/feature',                           [FrontendController::class, 'features']);
+$router->get('/feature',                           function() { redirect('/features', 301); });
 $router->get('/features/{slug}',                   [FrontendController::class, 'featureModule']);
 $router->get('/features/pos-inventory',            [FrontendController::class, 'featurePosInventory']);
 $router->get('/features/manufacturing-jobwork',    [FrontendController::class, 'featureManufacturingJobwork']);
@@ -24,7 +24,7 @@ $router->get('/features/crm-rfid-barcode',         [FrontendController::class, '
 
 // ── INDUSTRIES ──
 $router->get('/industries',                        [FrontendController::class, 'industries']);
-$router->get('/industries/jewellery-business',     [FrontendController::class, 'industries']);
+$router->get('/industries/jewellery-business',     function() { redirect('/industries', 301); });
 
 // ── INTEGRATIONS ──
 $router->get('/integrations',                      [FrontendController::class, 'integrations']);
@@ -38,25 +38,25 @@ $router->get('/services/{slug}',   [FrontendController::class, 'serviceDetail'])
 
 // ── Key Website Pages ──
 $router->get('/why-us',                [FrontendController::class, 'whyUs']);
-$router->get('/why-choose-us',         [FrontendController::class, 'whyUs']);
-$router->get('/why-choose-goldmatrix', [FrontendController::class, 'whyUs']);
+$router->get('/why-choose-us',         function() { redirect('/why-us', 301); });
+$router->get('/why-choose-goldmatrix', function() { redirect('/why-us', 301); });
 
 $router->get('/testimonials',          [FrontendController::class, 'testimonials']);
-$router->get('/reviews',               [FrontendController::class, 'testimonials']);
-$router->get('/customer-reviews',      [FrontendController::class, 'testimonials']);
+$router->get('/reviews',               function() { redirect('/testimonials', 301); });
+$router->get('/customer-reviews',      function() { redirect('/testimonials', 301); });
 
 $router->get('/about',    [FrontendController::class, 'about']);
-$router->get('/about-us', [FrontendController::class, 'about']);
+$router->get('/about-us', function() { redirect('/about', 301); });
 
 $router->get('/contact',    [FrontendController::class, 'contact']);
-$router->get('/contact-us', [FrontendController::class, 'contact']);
+$router->get('/contact-us', function() { redirect('/contact', 301); });
 
 $router->get('/terms',                 [FrontendController::class, 'terms']);
-$router->get('/terms-and-conditions',  [FrontendController::class, 'terms']);
-$router->get('/terms-of-service',      [FrontendController::class, 'terms']);
+$router->get('/terms-and-conditions',  function() { redirect('/terms', 301); });
+$router->get('/terms-of-service',      function() { redirect('/terms', 301); });
 
 $router->get('/privacy',               [FrontendController::class, 'privacy']);
-$router->get('/privacy-policy',        [FrontendController::class, 'privacy']);
+$router->get('/privacy-policy',        function() { redirect('/privacy', 301); });
 
 // ── Blog Routes ──
 $router->get('/blog',                    [FrontendController::class, 'blogIndex']);

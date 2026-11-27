@@ -10,20 +10,40 @@ $privacyClauses = json_decode($privacyJson, true);
 if (!is_array($privacyClauses) || empty($privacyClauses)) {
     $privacyClauses = [
         [
-            'title'   => '1. Information Collection & Scope',
-            'content' => 'GoldMatrix collects business contact details and system telemetry required for license activation, automatic software updates, and support delivery.'
+            'title'   => 'Information We May Collect',
+            'content' => "When you contact us or submit a form, we may receive details such as your name, business name, email address, phone number, location, and the information you choose to include in your message.\n\nOur website may also collect basic technical information, such as browser type, device details, pages visited, and general usage data. The information collected depends on the website tools and settings in use."
         ],
         [
-            'title'   => '2. Confidentiality of Precious Metals & Financial Data',
-            'content' => 'We recognize the extraordinary confidentiality required in the jewellery and bullion industry. We do not sell, share, or monetize any financial, inventory, or customer data.'
+            'title'   => 'How We Use Information',
+            'content' => "We may use your information to:\n• Respond to questions and demo requests\n• Discuss GoldMatrix software, services, or onboarding\n• Provide customer support\n• Maintain and improve our website and services\n• Protect our systems and prevent misuse\n• Meet legal or contractual requirements that apply to us\n\nWe will use your information for marketing messages only where permitted. You can ask us to stop promotional messages."
         ],
         [
-            'title'   => '3. Enterprise Cloud Encryption & Infrastructure Security',
-            'content' => 'All cloud-hosted database transmissions are encrypted in transit via TLS 1.3 and at rest utilizing AES-256 bit encryption standards.'
+            'title'   => 'How Information May Be Shared',
+            'content' => "We may share information with service providers who help us operate the website or respond to requests. They receive only the information needed for their work and handle it under appropriate confidentiality arrangements.\n\nWe may also disclose information if required by law, to protect our rights or users, or as part of a business reorganisation."
         ],
         [
-            'title'   => '4. Data Retention & Right to Erasure',
-            'content' => 'Customers maintain complete rights to request comprehensive database backups or complete data erasure from backup archives.'
+            'title'   => 'Data Storage and Retention',
+            'content' => 'We keep information only for as long as needed for the purpose it was collected, to provide a service, or to meet applicable legal and business requirements. Retention periods may vary depending on the type of information and the reason we hold it.'
+        ],
+        [
+            'title'   => 'Your Choices and Requests',
+            'content' => "Depending on where you live and the law that applies, you may be able to ask us to access, correct, delete, or limit the use of your personal information. You can also contact us with a question about how your information is handled.\n\nEmail info@goldmatrixsoftware.com with the subject line \"Privacy Request.\" We may need to verify your identity before responding."
+        ],
+        [
+            'title'   => 'Cookies and Similar Technologies',
+            'content' => 'Our website may use cookies or similar tools for essential site functions, analytics, or preferences. You can manage cookies through your browser settings.'
+        ],
+        [
+            'title'   => "Children's Privacy",
+            'content' => "GoldMatrix's website and business software are intended for business users. They are not designed to collect information directly from children."
+        ],
+        [
+            'title'   => 'Updates to This Policy',
+            'content' => 'We may update this policy when our services, website, or legal requirements change. We will post the revised version here and update the date at the top.'
+        ],
+        [
+            'title'   => 'Contact Us',
+            'content' => 'For privacy questions or requests, contact GoldMatrix Software at info@goldmatrixsoftware.com.'
         ]
     ];
 }
@@ -166,7 +186,7 @@ if (!is_array($privacyClauses) || empty($privacyClauses)) {
 
           <hr class="my-3">
           <div class="p-3 bg-light rounded-2 fs-12 text-muted">
-            <i class="bi bi-lock-fill text-success me-1"></i> Questions regarding compliance or data protection? Contact our Data Protection Officer at <a href="mailto:privacy@goldmatrixsoftware.com" class="fw-bold text-dark">privacy@goldmatrixsoftware.com</a>.
+            <i class="bi bi-lock-fill text-success me-1"></i> For privacy questions or requests, contact GoldMatrix Software at <a href="mailto:info@goldmatrixsoftware.com" class="fw-bold text-dark">info@goldmatrixsoftware.com</a>.
           </div>
         </div>
       </div>

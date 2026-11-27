@@ -10,24 +10,44 @@ $termsClauses = json_decode($termsJson, true);
 if (!is_array($termsClauses) || empty($termsClauses)) {
     $termsClauses = [
         [
-            'title'   => '1. Acceptance of Terms & Services',
-            'content' => 'By accessing, installing, or utilizing the GoldMatrix Jewellery ERP software suites, mobile applications, or cloud APIs, you agree to be bound by these Terms and Conditions.'
+            'title'   => 'Using This Website',
+            'content' => 'You may use this website to learn about GoldMatrix, explore its software and services, and contact our team. You agree not to misuse the website, interfere with its operation, attempt unauthorised access, or submit information that is knowingly false or harmful.'
         ],
         [
-            'title'   => '2. License Grant & Permitted Usage',
-            'content' => 'GoldMatrix Software Technologies grants you a non-exclusive, non-transferable license to utilize the ERP modules strictly for your internal business operations across licensed stores.'
+            'title'   => 'Website Information and Product Details',
+            'content' => "We aim to keep website information clear and current. However, product features, integrations, availability, and configuration may vary by plan, location, and business requirements. Please confirm the details that matter to your business with GoldMatrix before making a purchasing decision.\n\nWebsite content is general information. It does not replace a written proposal, product demonstration, service order, or customer agreement."
         ],
         [
-            'title'   => '3. Hardware Integrations & Certified Devices',
-            'content' => 'GoldMatrix provides direct device drivers for supported barcode printers, digital weighing scales, UHF RFID tray scanners, and TV rate boards.'
+            'title'   => 'Demos and Enquiries',
+            'content' => 'Submitting a form or requesting a demo does not create a software subscription or guarantee that a particular feature, price, or delivery schedule will be available. GoldMatrix will discuss the relevant scope and commercial terms with you separately.'
         ],
         [
-            'title'   => '4. Financial Records & Data Ownership',
-            'content' => 'All customer information, bullion transactions, itemized sales records, Karigar work orders, and ledger entries entered into GoldMatrix remain your exclusive property.'
+            'title'   => 'Software Access and Customer Agreements',
+            'content' => 'Use of GoldMatrix software may be governed by a separate licence, order form, service agreement, or other written contract. That agreement will explain applicable access rights, fees, support, service levels, and responsibilities, and takes priority over these general website terms in the event of any conflict.'
         ],
         [
-            'title'   => '5. Service Level Agreement (SLA) & Technical Support',
-            'content' => 'We maintain a 99.9% uptime standard for cloud-hosted environments with priority WhatsApp and hotline helpdesk.'
+            'title'   => 'Intellectual Property',
+            'content' => 'The GoldMatrix name, logo, website text, graphics, and other materials belong to GoldMatrix or their respective owners. You may not copy, modify, republish, or commercially use them without permission, except where the law allows.'
+        ],
+        [
+            'title'   => 'Third-Party Links and Services',
+            'content' => 'This website may link to third-party websites or services for convenience. GoldMatrix does not control those services and is not responsible for their content, policies, or availability. Review their terms and privacy policies before using them.'
+        ],
+        [
+            'title'   => 'Website Availability and Changes',
+            'content' => 'We may update, change, suspend, or remove website content or features. We do not promise that the website will always be available or free from errors or interruptions.'
+        ],
+        [
+            'title'   => 'Limitation of Liability',
+            'content' => 'To the extent allowed by applicable law, GoldMatrix is not responsible for losses arising from your use of, or inability to use, this website or from relying on general website information. Nothing in these terms limits any rights or responsibilities that cannot legally be limited.'
+        ],
+        [
+            'title'   => 'Changes to These Terms',
+            'content' => 'We may update these terms from time to time. The latest version will appear on this page with its updated date. Continued use of the website after an update means you accept the revised terms, where applicable law permits.'
+        ],
+        [
+            'title'   => 'Contact Us',
+            'content' => 'For questions about these Terms & Conditions, contact GoldMatrix Software at info@goldmatrixsoftware.com.'
         ]
     ];
 }

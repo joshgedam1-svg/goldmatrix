@@ -357,17 +357,17 @@ $companyName = setting('company_name', 'GoldMatrix');
         </div>
       </div>
 
-      <!-- COLUMN 2: Our Solutions -->
+      <!-- COLUMN 2: Our Features -->
       <div>
-        <h4 class="footer-heading">Our Solutions</h4>
+        <h4 class="footer-heading">Our Features</h4>
         <ul class="footer-links-list">
           <?php 
           $col1 = !empty($footer_col1_menu) ? $footer_col1_menu : [
-            ['title' => 'Jewellery Retail Software',          'url' => '/services/jewelry-retail-pos-software',    'target' => '_self'],
-            ['title' => 'Jewellery Manufacturing ERP',        'url' => '/services/jewelry-manufacturing-software', 'target' => '_self'],
-            ['title' => 'Wholesale & Bullion Management',   'url' => '/services/wholesale-bullion-management',   'target' => '_self'],
-            ['title' => 'RFID Jewellery Automation',          'url' => '/services/rfid-jewelry-automation',        'target' => '_self'],
-            ['title' => 'Jewellery Tax & Accounting',         'url' => '/services/jewelry-accounting-gst-software','target' => '_self'],
+            ['title' => 'Dashboard & Live Rates',  'url' => '/features/dashboard-live-rates', 'target' => '_self'],
+            ['title' => 'Order Management',        'url' => '/features/order-management',     'target' => '_self'],
+            ['title' => 'Production & Jobwork',    'url' => '/features/production',           'target' => '_self'],
+            ['title' => 'Stock & RFID Inventory',  'url' => '/features/stock-management',     'target' => '_self'],
+            ['title' => 'Settings & Admin',        'url' => '/features/settings-admin',       'target' => '_self'],
           ];
           foreach ($col1 as $item): 
             $iUrl = $item['url'] ?? '';
@@ -402,12 +402,11 @@ $companyName = setting('company_name', 'GoldMatrix');
         <ul class="footer-links-list">
           <?php 
           $col2 = !empty($footer_col2_menu) ? $footer_col2_menu : [
-            ['title' => 'About Us',          'url' => '/about',                 'target' => '_self'],
-            ['title' => 'Features',          'url' => '/features',              'target' => '_self'],
-            ['title' => 'Blog',              'url' => '/blog',                  'target' => '_self'],
-            ['title' => 'Contact Us',        'url' => '/contact',               'target' => '_self'],
-            ['title' => 'Privacy Policy',    'url' => '/privacy-policy',        'target' => '_self'],
-            ['title' => 'Terms of Service',  'url' => '/terms-and-conditions',  'target' => '_self'],
+            ['title' => 'About',        'url' => '/about',    'target' => '_self'],
+            ['title' => 'Blog',         'url' => '/blog',     'target' => '_self'],
+            ['title' => 'ERP Modules',  'url' => '/features', 'target' => '_self'],
+            ['title' => 'Solutions',    'url' => '/services', 'target' => '_self'],
+            ['title' => 'Why Us',       'url' => '/why-us',   'target' => '_self'],
           ];
           foreach ($col2 as $item): 
             $iUrl = $item['url'] ?? '';
@@ -417,16 +416,16 @@ $companyName = setting('company_name', 'GoldMatrix');
               if (stripos($iTitle, 'blog') !== false) {
                 $iUrl = '/blog';
               } elseif (stripos($iTitle, 'career') !== false) {
-                $iUrl = '/privacy-policy';
+                $iUrl = '/privacy';
                 $iTitle = 'Privacy Policy';
               } elseif (stripos($iTitle, 'about') !== false) {
                 $iUrl = '/about';
               } elseif (stripos($iTitle, 'contact') !== false) {
                 $iUrl = '/contact';
               } elseif (stripos($iTitle, 'privacy') !== false) {
-                $iUrl = '/privacy-policy';
+                $iUrl = '/privacy';
               } elseif (stripos($iTitle, 'terms') !== false) {
-                $iUrl = '/terms-and-conditions';
+                $iUrl = '/terms';
               } else {
                 $iUrl = '/about';
               }
@@ -536,9 +535,9 @@ $companyName = setting('company_name', 'GoldMatrix');
           <?= e($cleanCopy) ?>
         </p>
         <span class="text-white-50 fs-12 d-none d-sm-inline">|</span>
-        <a href="/privacy-policy" class="text-white-50 fs-12 text-decoration-none" style="transition:color 0.2s;">Privacy Policy</a>
+        <a href="/privacy" class="text-white-50 fs-12 text-decoration-none" style="transition:color 0.2s;">Privacy Policy</a>
         <span class="text-white-50 fs-12">·</span>
-        <a href="/terms-and-conditions" class="text-white-50 fs-12 text-decoration-none" style="transition:color 0.2s;">Terms of Service</a>
+        <a href="/terms" class="text-white-50 fs-12 text-decoration-none" style="transition:color 0.2s;">Terms of Service</a>
       </div>
 
       <?php 
