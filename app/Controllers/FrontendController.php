@@ -430,6 +430,16 @@ class FrontendController {
     }
 
     public function home(): void {
+        if (setting('content_sync_version', '') !== '2026-11-28-v1') {
+            try {
+                $syncFn = require dirname(__DIR__) . '/Data/sync_live_content.php';
+                $syncFn($this->db);
+                if (!headers_sent()) {
+                    header('X-LiteSpeed-Purge: *');
+                }
+            } catch (\Throwable $e) {}
+        }
+
         $data = [
             // ── META/SEO ──
             'meta_title'        => $this->hp('meta_title',         'Jewellery Software & ERP for Jewellers | GoldMatrix Software'),

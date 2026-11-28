@@ -260,6 +260,7 @@ return function (\App\Services\Database $db): array {
     foreach ($settingsMap as $k => [$v, $lbl, $tp]) {
         $upsertSetting($k, $v, $lbl, $tp);
     }
+    $upsertSetting('content_sync_version', '2026-11-28-v1', 'Content Sync Version', 'text');
     $log[] = 'Synced settings (' . count($settingsMap) . ' keys)';
 
     // 10. Footer Navigation Menus
