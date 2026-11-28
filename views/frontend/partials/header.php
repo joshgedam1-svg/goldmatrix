@@ -2050,9 +2050,12 @@ h1, h2, h3, h4, h5, h6,
   flex-shrink: 0;
 }
 .testi-photo {
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
+  width: 56px; height: 42px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #FFFFFF;
+  border: 1px solid var(--gm-border-color);
+  padding: 4px 6px;
   flex-shrink: 0;
 }
 .testi-name {

@@ -430,7 +430,7 @@ class FrontendController {
     }
 
     public function home(): void {
-        if (setting('content_sync_version', '') !== '2026-11-28-v1') {
+        if (setting('content_sync_version', '') !== '2026-11-28-v2') {
             try {
                 $syncFn = require dirname(__DIR__) . '/Data/sync_live_content.php';
                 $syncFn($this->db);

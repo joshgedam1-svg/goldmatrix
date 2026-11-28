@@ -1332,26 +1332,58 @@ if (!empty($renderCountriesList)):
         /* [0]=initial, [1]=name, [2]=company, [3]=quote, [4]=photo_url ('' = placeholder avatar), [5]=stars */
         [
           'R',
-          'Rajesh Mehta',
-          'Mehta Jewellers, Mumbai',
-          'GoldMatrix has completely transformed the way we manage our business. Inventory, billing, and production — all in one place.',
-          '', /* 📸 Replace '' with '/uploads/reviews/rajesh-mehta.jpg' when photo is available */
+          'Ratnapuram Jewellers',
+          'Retail & Heritage Gold Showroom',
+          'GoldMatrix has streamlined our entire showroom billing and barcode inventory. Live gold rate updates, old gold exchange, and hallmark stock tracking now happen in seconds with zero manual errors.',
+          '/uploads/homepage/homepage_3c92591ec3c58420.webp',
           5
         ],
         [
-          'A',
-          'Anita Shah',
-          'Shah Gold Palace, Surat',
-          'Excellent support and the best software for jewellery business management. The WhatsApp catalogue feature is a game-changer.',
-          '', /* 📸 Replace '' with '/uploads/reviews/anita-shah.jpg' when photo is available */
+          'M',
+          'MMJ Jewellers',
+          'Multi-Branch Jewellery Enterprise',
+          'Managing multiple counters, karigar jobwork, and real-time branch transfers used to take hours of reconciliation. With GoldMatrix ERP, our entire stock and accounting stay 100% synced.',
+          '/uploads/homepage/homepage_2c1290802b4f5e5a.webp',
           5
         ],
         [
-          'V',
-          'Vikram Malhotra',
-          'Malhotra Jewellers, Delhi',
-          'We can now manage multiple branches and inventory in real-time. The RFID integration alone saves us hours every week.',
-          '', /* 📸 Replace '' with '/uploads/reviews/vikram-malhotra.jpg' when photo is available */
+          'P',
+          'PS Jewellers',
+          'Gold, Diamond & Bridal Showroom',
+          'The touch POS counter and digital catalogue sharing on WhatsApp have boosted our customer experience and repeat sales. Our billing staff picked up the system on day one.',
+          '/uploads/homepage/homepage_01b059398acac389.webp',
+          5
+        ],
+        [
+          'M',
+          'Monaco Jewellers',
+          'Luxury Jewellery Showroom — Qatar',
+          'GoldMatrix gives us complete control over multi-currency bullion rates, GCC tax compliance, and bilingual invoicing. Tray-level RFID stock audits that took hours now finish in minutes.',
+          '/uploads/homepage/homepage_940ccce342a06146.webp',
+          5
+        ],
+        [
+          'H',
+          'HERON Jewellers',
+          'Fine Jewellery & Diamond Retail',
+          'Tracking diamond 4Cs, certificate numbers, and gold making charges together was always complex before GoldMatrix. Now every piece is tracked from karigar issue to final customer invoice.',
+          '/uploads/homepage/homepage_184ba60913cc3d08.webp',
+          5
+        ],
+        [
+          'I',
+          'Infinite Shine Jewelry',
+          'Contemporary Jewellery & Wholesale',
+          'From custom customer orders to wholesale metal settlements and automated WhatsApp updates, GoldMatrix keeps our entire team connected and our inventory accurate down to the milligram.',
+          '/uploads/homepage/homepage_ca7972a487115e99.webp',
+          5
+        ],
+        [
+          'R',
+          'Royal Jewellers',
+          'Gold & Diamond Showroom — Sharjah, UAE',
+          'Operating in the UAE requires fast live-rate billing, UAE VAT accuracy, and seamless old gold buyback. GoldMatrix handles our showroom POS, customer loyalty, and branch reports effortlessly.',
+          '/uploads/homepage/homepage_2d02892980ee0a69.svg',
           5
         ],
       ];

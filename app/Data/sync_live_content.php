@@ -260,8 +260,24 @@ return function (\App\Services\Database $db): array {
     foreach ($settingsMap as $k => [$v, $lbl, $tp]) {
         $upsertSetting($k, $v, $lbl, $tp);
     }
-    $upsertSetting('content_sync_version', '2026-11-28-v1', 'Content Sync Version', 'text');
+    $upsertSetting('content_sync_version', '2026-11-28-v2', 'Content Sync Version', 'text');
     $log[] = 'Synced settings (' . count($settingsMap) . ' keys)';
+
+    // 9b. Client Logo Testimonials
+    $pdo->exec("DELETE FROM homepage_items WHERE section = 'testimonials'");
+    $stTesti = $pdo->prepare("INSERT INTO homepage_items (section, title, subtitle, description, image, extra, badge, sort_order, is_active) VALUES ('testimonials', ?, ?, ?, ?, '5', ?, ?, 1)");
+    foreach ([
+        ['Ratnapuram Jewellers', 'Retail & Heritage Gold Showroom', 'GoldMatrix has streamlined our entire showroom billing and barcode inventory. Live gold rate updates, old gold exchange, and hallmark stock tracking now happen in seconds with zero manual errors.', '/uploads/homepage/homepage_3c92591ec3c58420.webp', 'RETAIL SHOWROOM', 1],
+        ['MMJ Jewellers', 'Multi-Branch Jewellery Enterprise', 'Managing multiple counters, karigar jobwork, and real-time branch transfers used to take hours of reconciliation. With GoldMatrix ERP, our entire stock and accounting stay 100% synced.', '/uploads/homepage/homepage_2c1290802b4f5e5a.webp', 'MULTI-BRANCH ERP', 2],
+        ['PS Jewellers', 'Gold, Diamond & Bridal Showroom', 'The touch POS counter and digital catalogue sharing on WhatsApp have boosted our customer experience and repeat sales. Our billing staff picked up the system on day one.', '/uploads/homepage/homepage_01b059398acac389.webp', 'SHOWROOM POS', 3],
+        ['Monaco Jewellers', 'Luxury Jewellery Showroom — Qatar', 'GoldMatrix gives us complete control over multi-currency bullion rates, GCC tax compliance, and bilingual invoicing. Tray-level RFID stock audits that took hours now finish in minutes.', '/uploads/homepage/homepage_940ccce342a06146.webp', 'GCC RETAIL', 4],
+        ['HERON Jewellers', 'Fine Jewellery & Diamond Retail', 'Tracking diamond 4Cs, certificate numbers, and gold making charges together was always complex before GoldMatrix. Now every piece is tracked from karigar issue to final customer invoice.', '/uploads/homepage/homepage_184ba60913cc3d08.webp', 'DIAMOND & RETAIL', 5],
+        ['Infinite Shine Jewelry', 'Contemporary Jewellery & Wholesale', 'From custom customer orders to wholesale metal settlements and automated WhatsApp updates, GoldMatrix keeps our entire team connected and our inventory accurate down to the milligram.', '/uploads/homepage/homepage_ca7972a487115e99.webp', 'WHOLESALE & RETAIL', 6],
+        ['Royal Jewellers', 'Gold & Diamond Showroom — Sharjah, UAE', 'Operating in the UAE requires fast live-rate billing, UAE VAT accuracy, and seamless old gold buyback. GoldMatrix handles our showroom POS, customer loyalty, and branch reports effortlessly.', '/uploads/homepage/homepage_2d02892980ee0a69.svg', 'UAE SHOWROOM', 7],
+    ] as $ti) {
+        $stTesti->execute([$ti[0], $ti[1], $ti[2], $ti[3], $ti[4], $ti[5]]);
+    }
+    $log[] = 'Synced testimonials (7 client logos)';
 
     // 10. Footer Navigation Menus
     $pdo->exec("DELETE FROM navigation_menus WHERE location IN ('footer_col1', 'footer_col2')");

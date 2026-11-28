@@ -79,58 +79,67 @@ class HomepageController {
             if ($count === 0) {
                 $testis = [
                     [
-                        'title'       => 'Rajesh Mehta',
-                        'subtitle'    => 'Owner, Mehta Jewellers (Mumbai)',
-                        'description' => 'GoldMatrix has completely transformed the way we manage our retail jewellery counters. Real-time billing, barcode tagging, and old gold exchange are seamless.',
-                        'image'       => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'Ratnapuram Jewellers',
+                        'subtitle'    => 'Retail & Heritage Gold Showroom',
+                        'description' => 'GoldMatrix has streamlined our entire showroom billing and barcode inventory. Live gold rate updates, old gold exchange, and hallmark stock tracking now happen in seconds with zero manual errors.',
+                        'image'       => '/uploads/homepage/homepage_3c92591ec3c58420.webp',
                         'extra'       => '5',
                         'badge'       => 'RETAIL SHOWROOM',
                         'sort_order'  => 1
                     ],
                     [
-                        'title'       => 'Anita Shah',
-                        'subtitle'    => 'Director, Shah Gold Palace (Surat)',
-                        'description' => 'Excellent support and best software for jewellery business management. Multi-branch stock audits that used to take days are now done in minutes.',
-                        'image'       => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'MMJ Jewellers',
+                        'subtitle'    => 'Multi-Branch Jewellery Enterprise',
+                        'description' => 'Managing multiple counters, karigar jobwork, and real-time branch transfers used to take hours of reconciliation. With GoldMatrix ERP, our entire stock and accounting stay 100% synced.',
+                        'image'       => '/uploads/homepage/homepage_2c1290802b4f5e5a.webp',
                         'extra'       => '5',
-                        'badge'       => 'SHOWROOM CHAIN',
+                        'badge'       => 'MULTI-BRANCH ERP',
                         'sort_order'  => 2
                     ],
                     [
-                        'title'       => 'Vikram Malhotra',
-                        'subtitle'    => 'Managing Partner, Malhotra Jewellers (Delhi)',
-                        'description' => 'We can now manage 5 showroom branches and manufacturing inventory in real-time with 100% accuracy and Tax hallmark compliance.',
-                        'image'       => 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'PS Jewellers',
+                        'subtitle'    => 'Gold, Diamond & Bridal Showroom',
+                        'description' => 'The touch POS counter and digital catalogue sharing on WhatsApp have boosted our customer experience and repeat sales. Our billing staff picked up the system on day one.',
+                        'image'       => '/uploads/homepage/homepage_01b059398acac389.webp',
                         'extra'       => '5',
-                        'badge'       => 'MULTI-BRANCH ERP',
+                        'badge'       => 'SHOWROOM POS',
                         'sort_order'  => 3
                     ],
                     [
-                        'title'       => 'Rajesh Varma',
-                        'subtitle'    => 'Managing Director, Varma Jewellers (Dubai & Sharjah)',
-                        'description' => 'GoldMatrix revolutionized our 4 retail showrooms in the UAE. Live gold rate updates sync to all counters within seconds, and RFID tray audits are instant.',
-                        'image'       => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'Monaco Jewellers',
+                        'subtitle'    => 'Luxury Jewellery Showroom — Qatar',
+                        'description' => 'GoldMatrix gives us complete control over multi-currency bullion rates, GCC tax compliance, and bilingual invoicing. Tray-level RFID stock audits that took hours now finish in minutes.',
+                        'image'       => '/uploads/homepage/homepage_940ccce342a06146.webp',
                         'extra'       => '5',
-                        'badge'       => 'INTERNATIONAL RETAIL',
+                        'badge'       => 'GCC RETAIL',
                         'sort_order'  => 4
                     ],
                     [
-                        'title'       => 'Amitabh Shah',
-                        'subtitle'    => 'Founder, Shah Bullion & Trading Co. (Mumbai)',
-                        'description' => 'Handling multi-party bullion orders, metal settlement vouchers, and Tax e-invoicing was our biggest bottleneck. GoldMatrix handles wholesale transactions flawlessly.',
-                        'image'       => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'HERON Jewellers',
+                        'subtitle'    => 'Fine Jewellery & Diamond Retail',
+                        'description' => 'Tracking diamond 4Cs, certificate numbers, and gold making charges together was always complex before GoldMatrix. Now every piece is tracked from karigar issue to final customer invoice.',
+                        'image'       => '/uploads/homepage/homepage_184ba60913cc3d08.webp',
                         'extra'       => '5',
-                        'badge'       => 'BULLION & WHOLESALE',
+                        'badge'       => 'DIAMOND & RETAIL',
                         'sort_order'  => 5
                     ],
                     [
-                        'title'       => 'Harish Patel',
-                        'subtitle'    => 'Managing Partner, Patel Diamond Studio (Ahmedabad)',
-                        'description' => 'Managing diamond 4Cs (cut, clarity, carat, color) alongside gold mounts was always messy. GoldMatrix handles certification numbers, center stones, and labor charges with ease.',
-                        'image'       => 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80',
+                        'title'       => 'Infinite Shine Jewelry',
+                        'subtitle'    => 'Contemporary Jewellery & Wholesale',
+                        'description' => 'From custom customer orders to wholesale metal settlements and automated WhatsApp updates, GoldMatrix keeps our entire team connected and our inventory accurate down to the milligram.',
+                        'image'       => '/uploads/homepage/homepage_ca7972a487115e99.webp',
                         'extra'       => '5',
-                        'badge'       => 'DIAMOND & BRIDAL',
+                        'badge'       => 'WHOLESALE & RETAIL',
                         'sort_order'  => 6
+                    ],
+                    [
+                        'title'       => 'Royal Jewellers',
+                        'subtitle'    => 'Gold & Diamond Showroom — Sharjah, UAE',
+                        'description' => 'Operating in the UAE requires fast live-rate billing, UAE VAT accuracy, and seamless old gold buyback. GoldMatrix handles our showroom POS, customer loyalty, and branch reports effortlessly.',
+                        'image'       => '/uploads/homepage/homepage_2d02892980ee0a69.svg',
+                        'extra'       => '5',
+                        'badge'       => 'UAE SHOWROOM',
+                        'sort_order'  => 7
                     ]
                 ];
                 foreach ($testis as $t) {
