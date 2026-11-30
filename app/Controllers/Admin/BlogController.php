@@ -18,46 +18,121 @@ class BlogController {
      *  SCHEMA GUARD
      * ───────────────────────────────────────────── */
     private function ensureSchema(): void {
-        if (\App\Services\Database::getInstance()->getDriver() !== 'sqlite') {
+        $driver = \App\Services\Database::getInstance()->getDriver();
+        if ($driver === 'sqlite') {
+            $this->pdo->exec("CREATE TABLE IF NOT EXISTS blog_categories (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                name        TEXT NOT NULL,
+                slug        TEXT NOT NULL UNIQUE,
+                description TEXT,
+                color       TEXT DEFAULT '#F59E0B',
+                created_at  TEXT DEFAULT (datetime('now')),
+                updated_at  TEXT DEFAULT (datetime('now'))
+            )");
+
+            $this->pdo->exec("CREATE TABLE IF NOT EXISTS blog_posts (
+                id               INTEGER PRIMARY KEY AUTOINCREMENT,
+                title            TEXT NOT NULL,
+                slug             TEXT NOT NULL UNIQUE,
+                excerpt          TEXT,
+                content          TEXT,
+                featured_image   TEXT DEFAULT '',
+                alt_text         TEXT DEFAULT '',
+                category_id      INTEGER DEFAULT 1,
+                tags             TEXT DEFAULT '',
+                author_name      TEXT DEFAULT 'GoldMatrix Team',
+                status           TEXT DEFAULT 'published',
+                focus_keyword    TEXT DEFAULT '',
+                meta_title       TEXT,
+                meta_description TEXT,
+                canonical_url    TEXT DEFAULT '',
+                robots           TEXT DEFAULT 'index,follow',
+                og_title         TEXT DEFAULT '',
+                og_description   TEXT DEFAULT '',
+                og_image         TEXT DEFAULT '',
+                schema_type      TEXT DEFAULT 'BlogPosting',
+                reading_time     INTEGER DEFAULT 0,
+                views            INTEGER DEFAULT 0,
+                published_at     TEXT DEFAULT (datetime('now')),
+                created_at       TEXT DEFAULT (datetime('now')),
+                updated_at       TEXT DEFAULT (datetime('now'))
+            )");
             return;
         }
-        $this->pdo->exec("CREATE TABLE IF NOT EXISTS blog_categories (
-            id          INTEGER PRIMARY KEY AUTOINCREMENT,
-            name        TEXT NOT NULL,
-            slug        TEXT NOT NULL UNIQUE,
-            description TEXT,
-            color       TEXT DEFAULT '#F59E0B',
-            created_at  TEXT DEFAULT (datetime('now')),
-            updated_at  TEXT DEFAULT (datetime('now'))
-        )");
 
-        $this->pdo->exec("CREATE TABLE IF NOT EXISTS blog_posts (
-            id               INTEGER PRIMARY KEY AUTOINCREMENT,
-            title            TEXT NOT NULL,
-            slug             TEXT NOT NULL UNIQUE,
-            excerpt          TEXT,
-            content          TEXT,
-            featured_image   TEXT DEFAULT '',
-            alt_text         TEXT DEFAULT '',
-            category_id      INTEGER DEFAULT 1,
-            tags             TEXT DEFAULT '',
-            author_name      TEXT DEFAULT 'GoldMatrix Team',
-            status           TEXT DEFAULT 'published',
-            focus_keyword    TEXT DEFAULT '',
-            meta_title       TEXT,
-            meta_description TEXT,
-            canonical_url    TEXT DEFAULT '',
-            robots           TEXT DEFAULT 'index,follow',
-            og_title         TEXT DEFAULT '',
-            og_description   TEXT DEFAULT '',
-            og_image         TEXT DEFAULT '',
-            schema_type      TEXT DEFAULT 'BlogPosting',
-            reading_time     INTEGER DEFAULT 0,
-            views            INTEGER DEFAULT 0,
-            published_at     TEXT DEFAULT (datetime('now')),
-            created_at       TEXT DEFAULT (datetime('now')),
-            updated_at       TEXT DEFAULT (datetime('now'))
-        )");
+        // MySQL / Hostinger schema guard: create tables if missing & add any missing v2 columns
+        $this->pdo->exec("CREATE TABLE IF NOT EXISTS `blog_categories` (
+            `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            `name` VARCHAR(100) NOT NULL,
+            `slug` VARCHAR(100) NOT NULL UNIQUE,
+            `description` TEXT NULL,
+            `color` VARCHAR(20) DEFAULT '#F59E0B',
+            `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+        $catCols = $this->pdo->query("SHOW COLUMNS FROM `blog_categories`")->fetchAll(PDO::FETCH_COLUMN, 0);
+        if (!in_array('color', $catCols, true)) {
+            $this->pdo->exec("ALTER TABLE `blog_categories` ADD COLUMN `color` VARCHAR(20) DEFAULT '#F59E0B' AFTER `description`");
+        }
+
+        $this->pdo->exec("CREATE TABLE IF NOT EXISTS `blog_posts` (
+            `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            `title` VARCHAR(255) NOT NULL,
+            `slug` VARCHAR(255) NOT NULL UNIQUE,
+            `excerpt` TEXT NULL,
+            `content` LONGTEXT NULL,
+            `featured_image` VARCHAR(500) DEFAULT '',
+            `alt_text` VARCHAR(255) DEFAULT '',
+            `category_id` INT UNSIGNED NULL,
+            `tags` TEXT NULL,
+            `author_name` VARCHAR(150) DEFAULT 'GoldMatrix Team',
+            `status` VARCHAR(20) NOT NULL DEFAULT 'published',
+            `focus_keyword` VARCHAR(255) DEFAULT '',
+            `meta_title` VARCHAR(255) NULL,
+            `meta_description` TEXT NULL,
+            `canonical_url` VARCHAR(500) DEFAULT '',
+            `robots` VARCHAR(100) DEFAULT 'index,follow',
+            `og_title` VARCHAR(255) DEFAULT '',
+            `og_description` TEXT NULL,
+            `og_image` VARCHAR(500) DEFAULT '',
+            `schema_type` VARCHAR(100) DEFAULT 'BlogPosting',
+            `reading_time` INT DEFAULT 0,
+            `views` INT DEFAULT 0,
+            `published_at` DATETIME NULL,
+            `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+        $postCols = $this->pdo->query("SHOW COLUMNS FROM `blog_posts`")->fetchAll(PDO::FETCH_COLUMN, 0);
+        $neededCols = [
+            'featured_image'   => "VARCHAR(500) DEFAULT ''",
+            'alt_text'         => "VARCHAR(255) DEFAULT ''",
+            'tags'             => "TEXT NULL",
+            'author_name'      => "VARCHAR(150) DEFAULT 'GoldMatrix Team'",
+            'focus_keyword'    => "VARCHAR(255) DEFAULT ''",
+            'meta_title'       => "VARCHAR(255) NULL",
+            'meta_description' => "TEXT NULL",
+            'canonical_url'    => "VARCHAR(500) DEFAULT ''",
+            'robots'           => "VARCHAR(100) DEFAULT 'index,follow'",
+            'og_title'         => "VARCHAR(255) DEFAULT ''",
+            'og_description'   => "TEXT NULL",
+            'og_image'         => "VARCHAR(500) DEFAULT ''",
+            'schema_type'      => "VARCHAR(100) DEFAULT 'BlogPosting'",
+            'reading_time'     => "INT DEFAULT 0",
+            'views'            => "INT DEFAULT 0",
+        ];
+        foreach ($neededCols as $col => $def) {
+            if (!in_array($col, $postCols, true)) {
+                $this->pdo->exec("ALTER TABLE `blog_posts` ADD COLUMN `{$col}` {$def}");
+            }
+        }
+
+        // Ensure at least one default category exists
+        $catCount = (int)$this->pdo->query("SELECT COUNT(*) FROM `blog_categories`")->fetchColumn();
+        if ($catCount === 0) {
+            $this->pdo->exec("INSERT INTO `blog_categories` (`name`, `slug`, `description`, `color`) VALUES ('Jewellery ERP Tips', 'jewellery-erp-tips', 'Guides and insights for jewellery businesses', '#F59E0B')");
+        }
     }
 
     /* ─────────────────────────────────────────────
@@ -285,6 +360,22 @@ class BlogController {
 
         if (empty($slug)) $slug = slugify($title);
         else $slug = slugify($slug);
+        if (empty($slug)) $slug = 'post-' . time();
+
+        // Ensure unique slug
+        $slugCheck = $this->pdo->prepare("SELECT COUNT(*) FROM blog_posts WHERE slug = ? AND id != ?");
+        $slugCheck->execute([$slug, $id]);
+        if ((int)$slugCheck->fetchColumn() > 0) {
+            $slug .= '-' . time();
+        }
+
+        // Validate category_id exists (prevents MySQL FK failure)
+        $catCheck = $this->pdo->prepare("SELECT id FROM blog_categories WHERE id = ? LIMIT 1");
+        $catCheck->execute([$categoryId]);
+        if (!$catCheck->fetchColumn()) {
+            $firstCat = $this->pdo->query("SELECT id FROM blog_categories ORDER BY id ASC LIMIT 1")->fetchColumn();
+            $categoryId = $firstCat ? (int)$firstCat : null;
+        }
 
         // Handle featured image upload
         $featuredImage = trim($_POST['existing_image'] ?? '');
@@ -299,43 +390,48 @@ class BlogController {
             if ($uploadedOg) $ogImage = $uploadedOg;
         }
 
-        if ($id > 0) {
-            $now = date('Y-m-d H:i:s');
-            $stmt = $this->pdo->prepare("UPDATE blog_posts SET 
-                title=?, slug=?, excerpt=?, content=?, featured_image=?, alt_text=?,
-                category_id=?, tags=?, author_name=?, status=?, focus_keyword=?,
-                meta_title=?, meta_description=?, canonical_url=?, robots=?,
-                og_title=?, og_description=?, og_image=?, schema_type=?,
-                reading_time=?, published_at=?, updated_at=? 
-                WHERE id=?");
-            $stmt->execute([
-                $title, $slug, $excerpt, $content, $featuredImage, $altText,
-                $categoryId, $tags, $authorName, $status, $focusKeyword,
-                $metaTitle ?: $title, $metaDesc, $canonicalUrl, $robots,
-                $ogTitle, $ogDesc, $ogImage, $schemaType,
-                $readingTime, $publishedAt, $now, $id
-            ]);
-            set_flash('success', "Post '{$title}' updated successfully.");
-            redirect(admin_url('blog/edit?id=' . $id));
-        } else {
-            $now = date('Y-m-d H:i:s');
-            $stmt = $this->pdo->prepare("INSERT INTO blog_posts (
-                title, slug, excerpt, content, featured_image, alt_text,
-                category_id, tags, author_name, status, focus_keyword,
-                meta_title, meta_description, canonical_url, robots,
-                og_title, og_description, og_image, schema_type,
-                reading_time, published_at, created_at, updated_at
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
-            $stmt->execute([
-                $title, $slug, $excerpt, $content, $featuredImage, $altText,
-                $categoryId, $tags, $authorName, $status, $focusKeyword,
-                $metaTitle ?: $title, $metaDesc, $canonicalUrl, $robots,
-                $ogTitle, $ogDesc, $ogImage, $schemaType,
-                $readingTime, $publishedAt, $now, $now
-            ]);
-            $newId = (int)$this->pdo->lastInsertId();
-            set_flash('success', "Post '{$title}' created successfully.");
-            redirect(admin_url('blog/edit?id=' . $newId));
+        try {
+            if ($id > 0) {
+                $now = date('Y-m-d H:i:s');
+                $stmt = $this->pdo->prepare("UPDATE blog_posts SET 
+                    title=?, slug=?, excerpt=?, content=?, featured_image=?, alt_text=?,
+                    category_id=?, tags=?, author_name=?, status=?, focus_keyword=?,
+                    meta_title=?, meta_description=?, canonical_url=?, robots=?,
+                    og_title=?, og_description=?, og_image=?, schema_type=?,
+                    reading_time=?, published_at=?, updated_at=? 
+                    WHERE id=?");
+                $stmt->execute([
+                    $title, $slug, $excerpt, $content, $featuredImage, $altText,
+                    $categoryId, $tags, $authorName, $status, $focusKeyword,
+                    $metaTitle ?: $title, $metaDesc, $canonicalUrl, $robots,
+                    $ogTitle, $ogDesc, $ogImage, $schemaType,
+                    $readingTime, $publishedAt, $now, $id
+                ]);
+                set_flash('success', "Post '{$title}' updated successfully.");
+                redirect(admin_url('blog/edit?id=' . $id));
+            } else {
+                $now = date('Y-m-d H:i:s');
+                $stmt = $this->pdo->prepare("INSERT INTO blog_posts (
+                    title, slug, excerpt, content, featured_image, alt_text,
+                    category_id, tags, author_name, status, focus_keyword,
+                    meta_title, meta_description, canonical_url, robots,
+                    og_title, og_description, og_image, schema_type,
+                    reading_time, published_at, created_at, updated_at
+                ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+                $stmt->execute([
+                    $title, $slug, $excerpt, $content, $featuredImage, $altText,
+                    $categoryId, $tags, $authorName, $status, $focusKeyword,
+                    $metaTitle ?: $title, $metaDesc, $canonicalUrl, $robots,
+                    $ogTitle, $ogDesc, $ogImage, $schemaType,
+                    $readingTime, $publishedAt, $now, $now
+                ]);
+                $newId = (int)$this->pdo->lastInsertId();
+                set_flash('success', "Post '{$title}' created successfully.");
+                redirect(admin_url('blog/edit?id=' . $newId));
+            }
+        } catch (\Throwable $e) {
+            set_flash('danger', 'Failed to save post: ' . $e->getMessage());
+            redirect($id > 0 ? admin_url('blog/edit?id=' . $id) : admin_url('blog/create'));
         }
     }
 
