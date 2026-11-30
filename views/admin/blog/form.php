@@ -719,9 +719,9 @@ function openBlogPreview() {
 <div class="modal fade" id="blogPreviewModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content border-0 shadow-lg" style="border-radius:16px;overflow:hidden;">
-      <div class="modal-header bg-dark text-white">
-        <h5 class="modal-title fw-bold"><i class="bi bi-eye text-warning me-2"></i>Full Blog Preview</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      <div class="modal-header bg-white border-bottom py-3 px-4">
+        <h5 class="modal-title fw-bold mb-0" style="color:#0F172A;"><i class="bi bi-eye text-warning me-2"></i>Full Blog Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-4 p-lg-5 bg-light">
         <div class="card border-0 shadow-sm mx-auto" style="max-width:860px;border-radius:16px;">
