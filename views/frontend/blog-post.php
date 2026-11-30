@@ -75,6 +75,12 @@ $readingTime = max(1, ceil($wordCount / 200));
 .blog-content p { margin-bottom: 1rem; }
 .blog-content ul, .blog-content ol { padding-left: 1.4rem; margin-bottom: 1rem; }
 .blog-content blockquote { border-left: 4px solid #F59E0B; padding: 10px 16px; background: #FFFBEB; border-radius: 0 8px 8px 0; margin: 16px 0; }
+.blog-content table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; background: #FFFFFF; }
+.blog-content th, .blog-content td { border: 1px solid #CBD5E1; padding: 10px 14px; text-align: left; vertical-align: top; }
+.blog-content th, .blog-content thead td { background: #F1F5F9; font-weight: 700; color: #0F172A; }
+@media (max-width: 767.98px) {
+  .blog-content table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 </style>
 
 <!-- Main Content -->

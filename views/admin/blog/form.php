@@ -52,6 +52,31 @@ $formAction = $isEdit ? admin_url('blog/update') : admin_url('blog/store');
 .ql-editor p {
   margin-bottom: 1rem;
 }
+.ql-editor table,
+.blog-preview-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.95rem;
+  background: #FFFFFF;
+}
+.ql-editor th,
+.ql-editor td,
+.blog-preview-content th,
+.blog-preview-content td {
+  border: 1px solid #CBD5E1;
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.ql-editor th,
+.ql-editor thead td,
+.blog-preview-content th,
+.blog-preview-content thead td {
+  background: #F1F5F9;
+  font-weight: 700;
+  color: #0F172A;
+}
 .google-preview-box {
   background: #FFFFFF;
   border: 1px solid #DFE1E5;
@@ -507,8 +532,7 @@ document.addEventListener('DOMContentLoaded', function() {
     [{ 'header': [2, 3, false] }],
     ['bold', 'italic', 'underline', 'strike'],
     [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-    ['blockquote'],
-    ['link', 'image'],
+    ['blockquote', 'link', 'image', 'table'],
     ['clean']
   ];
 
@@ -516,7 +540,8 @@ document.addEventListener('DOMContentLoaded', function() {
     theme: 'snow',
     placeholder: 'Write your article here... Structure with H2/H3 headings, short paragraphs, and bullet points.',
     modules: {
-      toolbar: toolbarOptions
+      toolbar: toolbarOptions,
+      table: true
     }
   });
 
