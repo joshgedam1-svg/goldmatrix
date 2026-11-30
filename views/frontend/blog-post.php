@@ -48,12 +48,12 @@ $readingTime = max(1, ceil($wordCount / 200));
         <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center shadow-sm" style="width:32px;height:32px">
           <i class="bi bi-person-fill text-dark" style="font-size:.85rem"></i>
         </div>
-        <span class="text-white fw-semibold"><?= e($post['author_name']) ?></span>
+        <span class="text-white fw-semibold"><?= e($post['author_name'] ?? 'GoldMatrix Team') ?></span>
       </div>
       <span>·</span>
       <div class="d-flex align-items-center gap-1">
         <i class="bi bi-calendar3 text-warning"></i>
-        <span><?= date('d M Y', strtotime($post['published_at'])) ?></span>
+        <span><?= date('d M Y', strtotime($post['published_at'] ?? 'now')) ?></span>
       </div>
       <span>·</span>
       <div class="d-flex align-items-center gap-1">
@@ -63,11 +63,19 @@ $readingTime = max(1, ceil($wordCount / 200));
       <span>·</span>
       <div class="d-flex align-items-center gap-1">
         <i class="bi bi-eye text-warning"></i>
-        <span><?= number_format((int)$post['views']) ?> views</span>
+        <span><?= number_format((int)($post['views'] ?? 0)) ?> views</span>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+.blog-content img { max-width: 100%; height: auto; border-radius: 10px; margin: 16px 0; }
+.blog-content h2, .blog-content h3, .blog-content h4 { color: #0F172A; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+.blog-content p { margin-bottom: 1rem; }
+.blog-content ul, .blog-content ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+.blog-content blockquote { border-left: 4px solid #F59E0B; padding: 10px 16px; background: #FFFBEB; border-radius: 0 8px 8px 0; margin: 16px 0; }
+</style>
 
 <!-- Main Content -->
 <section style="background:#F8FAFC;padding:0 0 64px">

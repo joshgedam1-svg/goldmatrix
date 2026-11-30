@@ -110,6 +110,9 @@ $formAction = $isEdit ? admin_url('blog/update') : admin_url('blog/store');
     </div>
   </div>
   <div class="d-flex align-items-center gap-2">
+    <button type="button" class="btn btn-outline-primary btn-sm px-3 fw-semibold" onclick="openBlogPreview()">
+      <i class="bi bi-eye me-1"></i> Preview Full Blog
+    </button>
     <?php if ($isEdit): ?>
       <a href="<?= site_url('blog/' . $post['slug']) ?>" target="_blank" class="btn btn-outline-success btn-sm px-3 fw-semibold">
         <i class="bi bi-box-arrow-up-right me-1"></i> View Live
@@ -665,4 +668,45 @@ document.getElementById('blog_post_form').addEventListener('submit', function() 
     document.getElementById('post_content').value = window.quillEditor.root.innerHTML;
   }
 });
+
+// Full Blog Preview Modal
+function openBlogPreview() {
+  const title = document.getElementById('post_title')?.value || 'Untitled Blog Post';
+  const html  = window.quillEditor ? window.quillEditor.root.innerHTML : (document.getElementById('post_content')?.value || '');
+  const imgEl = document.getElementById('featured_img_preview');
+  const imgSrc = (imgEl && !imgEl.classList.contains('d-none') && imgEl.src) ? imgEl.src : '';
+
+  document.getElementById('blogPreviewTitle').textContent = title;
+  document.getElementById('blogPreviewBody').innerHTML = html || '<p class="text-muted">No content written yet.</p>';
+  const prevImg = document.getElementById('blogPreviewImg');
+  if (imgSrc) {
+    prevImg.src = imgSrc;
+    prevImg.classList.remove('d-none');
+  } else {
+    prevImg.classList.add('d-none');
+  }
+  const modal = new bootstrap.Modal(document.getElementById('blogPreviewModal'));
+  modal.show();
+}
 </script>
+
+<!-- Full Blog Preview Modal -->
+<div class="modal fade" id="blogPreviewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:16px;overflow:hidden;">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold"><i class="bi bi-eye text-warning me-2"></i>Full Blog Preview</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 p-lg-5 bg-light">
+        <div class="card border-0 shadow-sm mx-auto" style="max-width:860px;border-radius:16px;">
+          <img id="blogPreviewImg" src="" alt="Featured Image" class="img-fluid w-100 d-none" style="max-height:420px;object-fit:cover;border-radius:16px 16px 0 0;">
+          <div class="card-body p-4 p-lg-5">
+            <h1 id="blogPreviewTitle" class="fw-bold text-dark mb-4" style="font-size:2rem;line-height:1.25;"></h1>
+            <div id="blogPreviewBody" class="blog-preview-content" style="font-size:1.05rem;line-height:1.85;color:#374151;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
