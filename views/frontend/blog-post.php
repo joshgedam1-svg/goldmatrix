@@ -14,24 +14,22 @@ $readingTime = max(1, ceil($wordCount / 200));
 ?>
 
 <!-- Post Meta Header -->
-<section style="background:linear-gradient(135deg,#001540 0%,#072554 100%);padding:112px 0 48px;border-bottom:1px solid rgba(255,255,255,0.08);">
+<section style="background:linear-gradient(135deg,#001540 0%,#072554 100%);padding:36px 0 40px;border-bottom:1px solid rgba(255,255,255,0.08);">
   <div class="container">
     <!-- Category Badge + Back to Blog -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-      <div>
-        <?php if (!empty($post['category_name'])): ?>
-          <a href="<?= site_url('blog/category/' . ($post['category_slug'] ?? '')) ?>" class="badge px-3 py-2 text-decoration-none fw-semibold fs-12 shadow-sm" style="background:<?= e($post['category_color'] ?? '#F59E0B') ?>25;color:<?= e($post['category_color'] ?? '#F59E0B') ?>;border:1px solid <?= e($post['category_color'] ?? '#F59E0B') ?>50;border-radius:50px">
-            <i class="bi bi-tag-fill me-1"></i><?= e($post['category_name']) ?>
-          </a>
-        <?php endif; ?>
-      </div>
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+      <?php if (!empty($post['category_name'])): ?>
+        <a href="<?= site_url('blog/category/' . ($post['category_slug'] ?? '')) ?>" class="badge px-3 py-2 text-decoration-none fw-semibold fs-12 shadow-sm" style="background:<?= e($post['category_color'] ?? '#F59E0B') ?>25;color:<?= e($post['category_color'] ?? '#F59E0B') ?>;border:1px solid <?= e($post['category_color'] ?? '#F59E0B') ?>50;border-radius:50px">
+          <i class="bi bi-tag-fill me-1"></i><?= e($post['category_name']) ?>
+        </a>
+      <?php endif; ?>
       <a href="<?= site_url('blog') ?>" class="text-white-50 text-decoration-none fs-13 fw-semibold d-inline-flex align-items-center gap-1" style="transition:color .2s" onmouseover="this.style.color='#FBBF24'" onmouseout="this.style.color='rgba(255,255,255,0.65)'">
         <i class="bi bi-arrow-left"></i> All Articles
       </a>
     </div>
 
     <!-- Title -->
-    <h1 class="fw-black text-white mb-4" style="font-size:clamp(1.75rem,3.8vw,2.75rem);line-height:1.22;max-width:900px;letter-spacing:-0.02em;">
+    <h1 class="fw-black text-white mb-3" style="font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.25;max-width:880px;letter-spacing:-0.02em;">
       <?= e($post['title']) ?>
     </h1>
 
