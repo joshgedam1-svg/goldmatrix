@@ -57,6 +57,40 @@ class BlogController {
                 created_at       TEXT DEFAULT (datetime('now')),
                 updated_at       TEXT DEFAULT (datetime('now'))
             )");
+
+            $sqliteCatCols = $this->pdo->query("PRAGMA table_info(blog_categories)")->fetchAll(PDO::FETCH_COLUMN, 1);
+            if (!in_array('color', $sqliteCatCols, true)) {
+                $this->pdo->exec("ALTER TABLE blog_categories ADD COLUMN color TEXT DEFAULT '#F59E0B'");
+            }
+
+            $sqlitePostCols = $this->pdo->query("PRAGMA table_info(blog_posts)")->fetchAll(PDO::FETCH_COLUMN, 1);
+            $sqliteNeededCols = [
+                'featured_image'   => "TEXT DEFAULT ''",
+                'alt_text'         => "TEXT DEFAULT ''",
+                'tags'             => "TEXT DEFAULT ''",
+                'author_name'      => "TEXT DEFAULT 'GoldMatrix Team'",
+                'focus_keyword'    => "TEXT DEFAULT ''",
+                'meta_title'       => "TEXT",
+                'meta_description' => "TEXT",
+                'canonical_url'    => "TEXT DEFAULT ''",
+                'robots'           => "TEXT DEFAULT 'index,follow'",
+                'og_title'         => "TEXT DEFAULT ''",
+                'og_description'   => "TEXT DEFAULT ''",
+                'og_image'         => "TEXT DEFAULT ''",
+                'schema_type'      => "TEXT DEFAULT 'BlogPosting'",
+                'reading_time'     => "INTEGER DEFAULT 0",
+                'views'            => "INTEGER DEFAULT 0",
+            ];
+            foreach ($sqliteNeededCols as $col => $def) {
+                if (!in_array($col, $sqlitePostCols, true)) {
+                    $this->pdo->exec("ALTER TABLE blog_posts ADD COLUMN {$col} {$def}");
+                }
+            }
+
+            $catCount = (int)$this->pdo->query("SELECT COUNT(*) FROM blog_categories")->fetchColumn();
+            if ($catCount === 0) {
+                $this->pdo->exec("INSERT INTO blog_categories (name, slug, description, color) VALUES ('Jewellery ERP Tips', 'jewellery-erp-tips', 'Guides and insights for jewellery businesses', '#F59E0B')");
+            }
             return;
         }
 
