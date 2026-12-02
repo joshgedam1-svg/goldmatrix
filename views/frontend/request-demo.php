@@ -374,8 +374,9 @@ require __DIR__ . '/partials/header.php';
               <!-- Date picker row -->
               <div class="demo-date-row">
                 <span class="demo-input-icon"><i class="bi bi-calendar2"></i></span>
-                <input type="date" class="demo-date-input" id="demoPageDate"
-                  min="<?= date('Y-m-d', strtotime('+1 day')) ?>"
+                <input type="date" name="preferred_date" class="demo-date-input" id="demoPageDate"
+                  value="<?= date('Y-m-d') ?>"
+                  min="<?= date('Y-m-d') ?>"
                   max="<?= date('Y-m-d', strtotime('+90 days')) ?>">
               </div>
               <!-- Time slot pills -->

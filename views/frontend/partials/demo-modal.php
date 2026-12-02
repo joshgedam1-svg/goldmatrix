@@ -300,74 +300,34 @@
             </div>
           </div>
 
-          <!-- 3. Phone / WhatsApp -->
-          <div class="demo-field-group">
-            <label class="demo-field-label">Phone / WhatsApp <span class="text-danger">*</span></label>
-            <div class="demo-input-box">
-              <span class="demo-input-icon"><i class="bi bi-telephone"></i></span>
-              <input type="tel" name="phone" id="demo_phone" class="demo-input-control" placeholder="+971 50 123 4567 / +1 212 555 0199" required>
-            </div>
-          </div>
-
-          <!-- 4. Work Email -->
-          <div class="demo-field-group">
-            <label class="demo-field-label">Work Email</label>
-            <div class="demo-input-box">
-              <span class="demo-input-icon"><i class="bi bi-envelope"></i></span>
-              <input type="email" name="email" id="demo_email" class="demo-input-control" placeholder="alexander@aurumjewellers.com">
-            </div>
-          </div>
-
-          <!-- 5. Business Type & No. of Locations (2-Col Grid) -->
+          <!-- 3. Phone / WhatsApp & City / Region -->
           <div class="row g-2 demo-field-group">
-            <div class="col-6">
-              <label class="demo-field-label">Business Type</label>
+            <div class="col-sm-6">
+              <label class="demo-field-label">Phone / WhatsApp <span class="text-danger">*</span></label>
               <div class="demo-input-box">
-                <span class="demo-input-icon"><i class="bi bi-grid"></i></span>
-                <select name="business_type" class="demo-select-control">
-                  <option value="" selected disabled>Select type</option>
-                  <option value="Retail Jewellery Showroom">Retail Showroom</option>
-                  <option value="Wholesale & Bullion Trading">Wholesale & Bullion</option>
-                  <option value="Jewellery Manufacturing Unit">Manufacturing Unit</option>
-                  <option value="Multi-Branch Chain Store">Multi-Branch Chain</option>
-                  <option value="Diamond & Luxury Boutique">Diamond Specialist</option>
-                  <option value="Other">Other</option>
-                </select>
+                <span class="demo-input-icon"><i class="bi bi-telephone"></i></span>
+                <input type="tel" name="phone" id="demo_phone" class="demo-input-control" placeholder="+971 50 123 4567" required>
               </div>
             </div>
-            <div class="col-6">
-              <label class="demo-field-label">No. of Locations</label>
+            <div class="col-sm-6">
+              <label class="demo-field-label">City / Region</label>
               <div class="demo-input-box">
                 <span class="demo-input-icon"><i class="bi bi-geo-alt"></i></span>
-                <select name="number_of_branches" class="demo-select-control">
-                  <option value="" selected disabled>Select</option>
-                  <option value="Single Showroom (1 Branch)">1 Branch</option>
-                  <option value="2 to 3 Branches">2 to 3 Branches</option>
-                  <option value="4 to 10 Branches">4 to 10 Branches</option>
-                  <option value="10+ Enterprise Outlets">10+ Outlets</option>
-                </select>
+                <input type="text" name="country" id="demo_location" class="demo-input-control" placeholder="e.g. Dubai, UAE">
               </div>
             </div>
           </div>
 
-          <!-- 6. City / Region -->
-          <div class="demo-field-group">
-            <label class="demo-field-label">City / Region</label>
-            <div class="demo-input-box">
-              <span class="demo-input-icon"><i class="bi bi-geo-alt"></i></span>
-              <input type="text" name="country" id="demo_location" class="demo-input-control" placeholder="e.g. Dubai, UAE / London / New York">
-            </div>
-          </div>
-
-          <!-- 7. Preferred Demo Time -->
+          <!-- 4. Preferred Demo Date & Time -->
           <div class="demo-field-group mb-4">
             <label class="demo-field-label">Preferred Demo Date &amp; Time</label>
             <input type="hidden" name="preferred_time" id="modalPreferredTime">
             <div class="demo-datetime-wrap">
               <div class="demo-date-row">
                 <span class="demo-input-icon"><i class="bi bi-calendar2"></i></span>
-                <input type="date" class="demo-date-input" id="modalDemoDate"
-                  min="<?= date('Y-m-d', strtotime('+1 day')) ?>"
+                <input type="date" name="preferred_date" class="demo-date-input" id="modalDemoDate"
+                  value="<?= date('Y-m-d') ?>"
+                  min="<?= date('Y-m-d') ?>"
                   max="<?= date('Y-m-d', strtotime('+90 days')) ?>">
               </div>
               <div>
@@ -499,12 +459,18 @@ function handleBookDemoSubmit(e) {
   let selectedSlot = '';
 
   function updateHidden() {
-    if (!selectedSlot) { hidden.value = ''; return; }
     const datePart = dateInput && dateInput.value
-      ? new Date(dateInput.value).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })
+      ? new Date(dateInput.value + 'T00:00:00').toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })
       : '';
-    hidden.value = datePart ? datePart + ' — ' + selectedSlot : selectedSlot;
+    if (selectedSlot && datePart) {
+      hidden.value = datePart + ' — ' + selectedSlot;
+    } else if (selectedSlot) {
+      hidden.value = selectedSlot;
+    } else {
+      hidden.value = datePart;
+    }
   }
+  updateHidden();
 
   slotBtns.forEach(btn => {
     btn.addEventListener('click', function () {
