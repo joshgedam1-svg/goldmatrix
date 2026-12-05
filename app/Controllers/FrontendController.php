@@ -2610,7 +2610,15 @@ class FrontendController {
             ],
         ];
 
-        return $countries[$code] ?? $countries['ae'];
+        $c = $countries[$code] ?? $countries['ae'];
+        $cc = $c['code'];
+        $c['meta_title']    = setting("country_seo_{$cc}_title", '')    ?: $c['meta_title'];
+        $c['meta_desc']     = setting("country_seo_{$cc}_desc", '')     ?: $c['meta_desc'];
+        $c['meta_keywords'] = setting("country_seo_{$cc}_keywords", '') ?: $c['meta_keywords'];
+        $c['eyebrow']       = setting("country_seo_{$cc}_eyebrow", '')  ?: $c['eyebrow'];
+        $c['h1']            = setting("country_seo_{$cc}_h1", '')       ?: $c['h1'];
+        $c['hero_subtitle'] = setting("country_seo_{$cc}_subtitle", '') ?: $c['hero_subtitle'];
+        return $c;
     }
 
     // ════════════════════════════════════════════════════════

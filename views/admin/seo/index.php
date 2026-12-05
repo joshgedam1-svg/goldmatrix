@@ -144,6 +144,11 @@ $s = $seoSettings ?? [];
           <i class="bi bi-arrow-left-right me-2 text-dark"></i>301 Redirects
         </button>
       </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link <?= $activeTab === 'countries' ? 'active' : '' ?>" id="countries-tab" data-bs-toggle="tab" data-bs-target="#countries-pane" type="button" role="tab">
+          <i class="bi bi-globe2 me-2 text-primary"></i>Country SEO (/ae, /in, /uk, /sa)
+        </button>
+      </li>
     </ul>
   </div>
 
@@ -900,6 +905,110 @@ $s = $seoSettings ?? [];
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════════════
+           TAB 8: COUNTRY SEO (/ae, /in, /uk, /sa)
+      ════════════════════════════════════════════════════════════ -->
+      <div class="tab-pane fade <?= $activeTab === 'countries' ? 'show active' : '' ?>" id="countries-pane" role="tabpanel">
+        <form action="<?= admin_url('seo') ?>?tab=countries" method="POST">
+          <?= csrf_field() ?>
+          <input type="hidden" name="action" value="save_settings">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+            <div>
+              <h6 class="fw-bold text-dark mb-0"><i class="bi bi-globe2 text-primary me-2"></i>Edit Meta &amp; Hero Content for Country Pages</h6>
+              <span class="text-muted fs-12">Customize Meta Title, Meta Description, Keywords, Hero Badge, H1, and Subtitle for each regional homepage URL.</span>
+            </div>
+            <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm" style="background-color:#0B1F3A; border-color:#0B1F3A;">
+              <i class="bi bi-check2-circle me-1"></i> Save All Country SEO
+            </button>
+          </div>
+
+          <div class="row g-4">
+            <?php
+            $countryConfigs = [
+              'ae' => [
+                'flag' => '🇦🇪', 'name' => 'UAE (/ae)', 'hreflang' => 'en-AE',
+                'title' => 'Jewellery ERP Software UAE | GoldMatrix Software',
+                'desc'  => 'Complete Jewellery ERP & POS software for UAE jewellers in Dubai, Sharjah, Ajman & Abu Dhabi. Supports AED live gold rates, 5% UAE VAT, RFID & multi-branch.',
+                'keys'  => 'jewellery erp software uae, jewellery software dubai, gold shop pos uae, uae vat jewellery billing, rfid jewellery software dubai',
+                'eyebrow' => 'UAE JEWELLERY ERP SOFTWARE',
+                'h1' => 'Jewellery ERP Software for Retailers, Wholesalers & Manufacturers in the UAE',
+                'sub' => 'Built for UAE jewellery showrooms, Dubai Gold Souq wholesalers, and manufacturing units — with AED live bullion rates, 5% UAE VAT compliance, bilingual receipts, and RFID stock audits.',
+              ],
+              'in' => [
+                'flag' => '🇮🇳', 'name' => 'India (/in)', 'hreflang' => 'en-IN',
+                'title' => 'Jewellery Software India | GST, HUID & POS ERP | GoldMatrix',
+                'desc'  => 'All-in-one Jewellery ERP software for Indian jewellers. Manage GST billing, E-Invoice, E-Way Bill, BIS HUID hallmarking, karigar jobwork, and girvi/mortgage.',
+                'keys'  => 'jewellery software india, jewellery billing software gst, huid jewellery software, karigar jobwork software, girvi software india',
+                'eyebrow' => 'INDIA JEWELLERY ERP & GST SOFTWARE',
+                'h1' => 'Jewellery ERP & GST Billing Software for Indian Jewellers',
+                'sub' => 'Manage retail showroom billing, wholesale bullion, karigar jobwork, BIS HUID hallmarking, and girvi/gold loans in one fast ERP built for Indian jewellery businesses.',
+              ],
+              'uk' => [
+                'flag' => '🇬🇧', 'name' => 'United Kingdom (/uk)', 'hreflang' => 'en-GB',
+                'title' => 'Jewellery ERP & POS Software UK | GoldMatrix Software',
+                'desc'  => 'Cloud Jewellery ERP & POS software for UK jewellers in London Hatton Garden, Birmingham Jewellery Quarter & nationwide. Supports GBP, UK VAT, repairs & RFID.',
+                'keys'  => 'jewellery software uk, jewellery pos software uk, hatton garden jewellery erp, uk vat jewellery software, bespoke jewellery workshop software',
+                'eyebrow' => 'UK JEWELLERY ERP & POS SOFTWARE',
+                'h1' => 'Jewellery ERP & Showroom POS Software for UK Jewellers',
+                'sub' => 'Designed for UK fine jewellery retailers, Hatton Garden & Birmingham Jewellery Quarter wholesalers, and bespoke workshops — with GBP pricing, UK VAT, repair tracking, and RFID.',
+              ],
+              'sa' => [
+                'flag' => '🇸🇦', 'name' => 'Saudi Arabia (/sa)', 'hreflang' => 'en-SA',
+                'title' => 'Jewellery ERP Software Saudi Arabia | ZATCA Ready | GoldMatrix',
+                'desc'  => 'Jewellery ERP & POS software for Saudi Arabia (Riyadh, Jeddah, Dammam). Supports SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, Arabic POS & RFID.',
+                'keys'  => 'jewellery software saudi arabia, zatca jewellery pos, gold shop software riyadh, ksa jewellery erp, arabic jewellery pos',
+                'eyebrow' => 'SAUDI ARABIA (KSA) JEWELLERY ERP',
+                'h1' => 'Jewellery ERP & POS Software for Saudi Arabia Jewellers',
+                'sub' => 'Built for KSA jewellery retailers and wholesalers in Riyadh, Jeddah, and Dammam — featuring SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, and Arabic/English POS.',
+              ],
+            ];
+            foreach ($countryConfigs as $cc => $cd):
+            ?>
+              <div class="col-12 col-lg-6">
+                <div class="border rounded-4 p-3 p-md-4 bg-light h-100">
+                  <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <h6 class="fw-bold text-dark mb-0"><?= $cd['flag'] ?> <?= e($cd['name']) ?> <span class="badge bg-white text-secondary border ms-1 fs-11"><?= e($cd['hreflang']) ?></span></h6>
+                    <a href="<?= site_url($cc) ?>" target="_blank" class="btn btn-sm btn-outline-primary py-1 px-2 fs-11">
+                      View Live <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Title</label>
+                    <input type="text" name="settings[country_seo_<?= $cc ?>_title]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_title"] ?? $cd['title']) ?>">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Description</label>
+                    <textarea name="settings[country_seo_<?= $cc ?>_desc]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_desc"] ?? $cd['desc']) ?></textarea>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Keywords</label>
+                    <input type="text" name="settings[country_seo_<?= $cc ?>_keywords]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_keywords"] ?? $cd['keys']) ?>">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero Eyebrow Badge</label>
+                    <input type="text" name="settings[country_seo_<?= $cc ?>_eyebrow]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_eyebrow"] ?? $cd['eyebrow']) ?>">
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero H1 Heading</label>
+                    <input type="text" name="settings[country_seo_<?= $cc ?>_h1]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_h1"] ?? $cd['h1']) ?>">
+                  </div>
+                  <div class="mb-0">
+                    <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero Subtitle</label>
+                    <textarea name="settings[country_seo_<?= $cc ?>_subtitle]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_subtitle"] ?? $cd['sub']) ?></textarea>
+                  </div>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <div class="mt-4 pt-3 border-top d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm" style="background-color:#0B1F3A; border-color:#0B1F3A;">
+              <i class="bi bi-check2-circle me-1"></i> Save All Country SEO
+            </button>
+          </div>
+        </form>
       </div>
 
     </div>

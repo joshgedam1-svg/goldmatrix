@@ -364,7 +364,7 @@
         <h6 class="fw-bold text-dark mb-0">
           <i class="bi bi-globe2 text-primary me-2"></i>Country SEO Pages (Universal)
         </h6>
-        <span class="badge bg-success-subtle text-success fs-11">hreflang Live</span>
+        <a href="<?= admin_url('seo') ?>?tab=countries" class="badge bg-primary-subtle text-primary text-decoration-none fs-11">Edit Meta <i class="bi bi-pencil ms-1"></i></a>
       </div>
       <div class="d-grid gap-2">
         <?php foreach ([
