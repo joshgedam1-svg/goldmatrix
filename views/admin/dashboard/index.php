@@ -367,13 +367,18 @@
         <a href="<?= admin_url('seo') ?>?tab=countries" class="badge bg-primary-subtle text-primary text-decoration-none fs-11">Edit Meta <i class="bi bi-pencil ms-1"></i></a>
       </div>
       <div class="d-grid gap-2">
-        <?php foreach (($countrySeoList ?? []) as $cItem): ?>
+        <?php foreach (($countrySeoList ?? []) as $cItem):
+          $iso = ($cItem['code'] === 'uk') ? 'gb' : strtolower($cItem['code']);
+          $flagImg = (!empty($cItem['flag']) && strpos($cItem['flag'], 'http') === 0) ? $cItem['flag'] : "https://flagcdn.com/w40/{$iso}.png";
+        ?>
           <a href="<?= site_url($cItem['code']) ?>" target="_blank" class="btn btn-light border text-start d-flex align-items-center justify-content-between py-2 px-3 rounded-3 fs-13">
-            <span>
-              <span class="me-2"><?= $cItem['flag'] ?? '🌐' ?></span>
-              <strong class="text-dark"><?= e($cItem['name']) ?></strong>
-              <span class="text-muted fs-11 ms-1">(/<?= e($cItem['code']) ?>)</span>
-              <span class="d-block text-muted fs-11 ms-4"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></span>
+            <span class="d-flex align-items-center gap-2">
+              <img src="<?= e($flagImg) ?>" alt="<?= e($cItem['name']) ?>" width="22" height="16" style="border-radius:2px;object-fit:cover;border:1px solid #e2e8f0;" loading="lazy">
+              <span>
+                <strong class="text-dark"><?= e($cItem['name']) ?></strong>
+                <span class="text-muted fs-11 ms-1">(/<?= e($cItem['code']) ?>)</span>
+                <span class="d-block text-muted fs-11"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></span>
+              </span>
             </span>
             <span class="badge bg-white text-primary border fs-11">View <i class="bi bi-box-arrow-up-right ms-1"></i></span>
           </a>

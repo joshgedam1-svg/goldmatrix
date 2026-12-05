@@ -86,12 +86,18 @@ $s = $seoSettings ?? [];
     <span class="badge bg-success-subtle text-success px-3 py-2 fs-12"><?= count($countrySeoList ?? []) ?> Regions Active</span>
   </div>
   <div class="row g-2">
-    <?php foreach (($countrySeoList ?? []) as $cItem): ?>
+    <?php foreach (($countrySeoList ?? []) as $cItem):
+      $iso = ($cItem['code'] === 'uk') ? 'gb' : strtolower($cItem['code']);
+      $flagImg = (!empty($cItem['flag']) && strpos($cItem['flag'], 'http') === 0) ? $cItem['flag'] : "https://flagcdn.com/w40/{$iso}.png";
+    ?>
       <div class="col-12 col-sm-6 col-xl-3">
         <a href="<?= site_url($cItem['code']) ?>" target="_blank" class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 border bg-light text-decoration-none">
-          <div>
-            <div class="fw-bold text-dark fs-13"><?= $cItem['flag'] ?? '🌐' ?> <?= e($cItem['name']) ?> <span class="text-primary">/<?= e($cItem['code']) ?></span></div>
-            <div class="text-muted fs-11"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></div>
+          <div class="d-flex align-items-center gap-2">
+            <img src="<?= e($flagImg) ?>" alt="<?= e($cItem['name']) ?>" width="24" height="18" style="border-radius:3px;object-fit:cover;border:1px solid #e2e8f0;" loading="lazy">
+            <div>
+              <div class="fw-bold text-dark fs-13"><?= e($cItem['name']) ?> <span class="text-primary">/<?= e($cItem['code']) ?></span></div>
+              <div class="text-muted fs-11"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></div>
+            </div>
           </div>
           <i class="bi bi-box-arrow-up-right text-secondary fs-13"></i>
         </a>
@@ -921,9 +927,9 @@ $s = $seoSettings ?? [];
               <label class="form-label fs-12 fw-semibold text-dark mb-1">Country Name *</label>
               <input type="text" name="name" class="form-control form-control-sm" placeholder="e.g. Qatar" required>
             </div>
-            <div class="col-4 col-md-1">
-              <label class="form-label fs-12 fw-semibold text-dark mb-1">Flag</label>
-              <input type="text" name="flag" class="form-control form-control-sm" placeholder="🇶🇦" value="🌐">
+            <div class="col-4 col-md-2">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">Flag Icon (Auto)</label>
+              <input type="text" name="flag" class="form-control form-control-sm" placeholder="Auto from code (or URL)">
             </div>
             <div class="col-4 col-md-2">
               <label class="form-label fs-12 fw-semibold text-dark mb-1">hreflang</label>
@@ -933,9 +939,9 @@ $s = $seoSettings ?? [];
               <label class="form-label fs-12 fw-semibold text-dark mb-1">Currency / Tax</label>
               <input type="text" name="info" class="form-control form-control-sm" placeholder="e.g. QAR · Gold ERP">
             </div>
-            <div class="col-12 col-md-2">
-              <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold py-2">
-                <i class="bi bi-plus-lg me-1"></i> Add Country
+            <div class="col-12 col-md-1">
+              <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold py-2" title="Add Country">
+                <i class="bi bi-plus-lg"></i> Add
               </button>
             </div>
           </form>
@@ -993,6 +999,8 @@ $s = $seoSettings ?? [];
             foreach (($countrySeoList ?? []) as $cItem):
               $cc = $cItem['code'];
               $cname = $cItem['name'];
+              $iso = ($cc === 'uk') ? 'gb' : strtolower($cc);
+              $flagImg = (!empty($cItem['flag']) && strpos($cItem['flag'], 'http') === 0) ? $cItem['flag'] : "https://flagcdn.com/w40/{$iso}.png";
               $cd = $countryDefaults[$cc] ?? [
                 'title'   => "Jewellery ERP Software {$cname} | GoldMatrix Software",
                 'desc'    => "Complete Jewellery ERP & POS software for {$cname} jewellers. Manage retail showrooms, wholesale bullion, manufacturing, RFID inventory, and multi-branch operations.",
@@ -1005,7 +1013,7 @@ $s = $seoSettings ?? [];
               <div class="col-12 col-lg-6">
                 <div class="border rounded-4 p-3 p-md-4 bg-light h-100">
                   <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                    <h6 class="fw-bold text-dark mb-0"><?= $cItem['flag'] ?? '🌐' ?> <?= e($cname) ?> (/<?= e($cc) ?>) <span class="badge bg-white text-secondary border ms-1 fs-11"><?= e($cItem['hreflang']) ?></span></h6>
+                    <h6 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2"><img src="<?= e($flagImg) ?>" alt="<?= e($cname) ?>" width="22" height="16" style="border-radius:2px;object-fit:cover;border:1px solid #e2e8f0;" loading="lazy"> <?= e($cname) ?> (/<?= e($cc) ?>) <span class="badge bg-white text-secondary border fs-11"><?= e($cItem['hreflang']) ?></span></h6>
                     <div class="d-flex align-items-center gap-1">
                       <a href="<?= site_url($cc) ?>" target="_blank" class="btn btn-sm btn-outline-primary py-1 px-2 fs-11">
                         View Live <i class="bi bi-box-arrow-up-right ms-1"></i>
