@@ -254,14 +254,7 @@ class SeoController {
 
                 foreach ($fields as $key => $val) {
                     $val = is_string($val) ? trim($val) : $val;
-                    try {
-                        $exists = $this->db->fetch("SELECT 1 FROM settings WHERE setting_key = ?", [$key]);
-                        if ($exists) {
-                            $this->db->query("UPDATE settings SET setting_value = ? WHERE setting_key = ?", [$val, $key]);
-                        } else {
-                            $this->db->query("INSERT INTO settings (group_name, setting_key, setting_value) VALUES ('seo', ?, ?)", [$key, $val]);
-                        }
-                    } catch (\Throwable $e) {}
+                    $this->upsertSeoSetting((string)$key, (string)$val);
                 }
 
                 set_flash('success', 'All Universal SEO & Webmaster settings saved successfully!');
@@ -342,7 +335,10 @@ class SeoController {
             if ($exists) {
                 $this->db->query("UPDATE settings SET setting_value = ? WHERE setting_key = ?", [$val, $key]);
             } else {
-                $this->db->query("INSERT INTO settings (group_name, setting_key, setting_value) VALUES ('seo', ?, ?)", [$key, $val]);
+                $this->db->query(
+                    "INSERT INTO settings (group_name, setting_key, setting_value, label, type) VALUES ('seo', ?, ?, ?, 'text')",
+                    [$key, $val, $key]
+                );
             }
         } catch (\Throwable $e) {}
     }
