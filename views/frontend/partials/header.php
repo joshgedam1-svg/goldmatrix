@@ -110,7 +110,12 @@ $twitterCard   = setting('twitter_card_type', 'summary_large_image');
 <!-- ══════════════════════════════════════════
      INTERNATIONAL MULTI-LANGUAGE SEO (hreflang)
      ══════════════════════════════════════════ -->
-<?php if ($showHreflang && !empty($enabledLangs)): ?>
+<?php if (!empty($custom_hreflang) && is_array($custom_hreflang)): ?>
+<link rel="alternate" hreflang="x-default" href="<?= e($custom_hreflang['x-default'] ?? site_url('/')) ?>">
+<?php foreach ($custom_hreflang as $hCode => $hUrl): if ($hCode === 'x-default') continue; ?>
+<link rel="alternate" hreflang="<?= e($hCode) ?>" href="<?= e($hUrl) ?>">
+<?php endforeach; ?>
+<?php elseif ($showHreflang && !empty($enabledLangs)): ?>
 <?php 
   $cleanBaseUrl = preg_replace('/\?.*/', '', $finalCanonical);
 ?>

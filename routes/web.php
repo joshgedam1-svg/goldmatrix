@@ -67,6 +67,13 @@ $router->get('/blog/{slug}',             [FrontendController::class, 'blogPost']
 $router->post('/api/contact-lead',  [FrontendController::class, 'submitLead']);
 $router->post('/api/demo-request',  [FrontendController::class, 'submitDemo']);
 
+// ── Country-Specific SEO Landing Pages ──
+$router->get('/ae',                           [FrontendController::class, 'countryAe']);
+$router->get('/ae/jewellery-erp-software',    function() { redirect('/ae', 301); });
+$router->get('/in',                           [FrontendController::class, 'countryIn']);
+$router->get('/uk',                           [FrontendController::class, 'countryUk']);
+$router->get('/sa',                           [FrontendController::class, 'countrySa']);
+
 // ── SEO & Robots ──
 $router->get('/sitemap.xml',        [FrontendController::class, 'sitemapXml']);
 $router->get('/robots.txt',         [FrontendController::class, 'robotsTxt']);

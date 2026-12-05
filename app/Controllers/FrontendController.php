@@ -2389,6 +2389,202 @@ class FrontendController {
     }
 
     // ════════════════════════════════════════════════════════
+    // COUNTRY-SPECIFIC SEO LANDING PAGES (/ae, /in, /uk, /sa)
+    // ════════════════════════════════════════════════════════
+
+    public function countryAe(): void { $this->countryLanding('ae'); }
+    public function countryIn(): void { $this->countryLanding('in'); }
+    public function countryUk(): void { $this->countryLanding('uk'); }
+    public function countrySa(): void { $this->countryLanding('sa'); }
+
+    private function countryLanding(string $code): void {
+        $country = $this->getCountryLandingData($code);
+        $canonicalUrl = site_url($code);
+
+        $customHreflang = [
+            'x-default' => site_url('/'),
+            'en-AE'     => site_url('ae'),
+            'en-IN'     => site_url('in'),
+            'en-GB'     => site_url('uk'),
+            'en-SA'     => site_url('sa'),
+        ];
+
+        $softwareSchema = [
+            '@context'            => 'https://schema.org',
+            '@type'               => 'SoftwareApplication',
+            'name'                => 'GoldMatrix Jewellery ERP (' . $country['country_name'] . ')',
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem'     => 'Web, Windows, Android, iOS',
+            'areaServed'          => $country['country_name'],
+            'url'                 => $canonicalUrl,
+            'description'         => $country['meta_desc'],
+        ];
+
+        $faqSchema = [
+            '@context'   => 'https://schema.org',
+            '@type'      => 'FAQPage',
+            'mainEntity' => array_map(fn($f) => [
+                '@type'          => 'Question',
+                'name'           => $f['q'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
+            ], $country['faqs']),
+        ];
+
+        $breadcrumbSchema = [
+            '@context'        => 'https://schema.org',
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => site_url('/')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $country['country_name'] . ' Jewellery ERP', 'item' => $canonicalUrl],
+            ],
+        ];
+
+        view('frontend.country-landing', array_merge($this->footerData(), [
+            'meta_title'      => $country['meta_title'],
+            'meta_desc'       => $country['meta_desc'],
+            'meta_keywords'   => $country['meta_keywords'],
+            'canonical_url'   => $canonicalUrl,
+            'og_title'        => $country['meta_title'],
+            'og_desc'         => $country['meta_desc'],
+            'custom_hreflang' => $customHreflang,
+            'schema_json'     => [$softwareSchema, $faqSchema, $breadcrumbSchema],
+            'country_data'    => $country,
+        ]));
+    }
+
+    private function getCountryLandingData(string $code): array {
+        $sharedModules = [
+            ['icon' => 'bi-shop', 'title' => 'Showroom POS & Fast Billing', 'desc' => 'Live gold-rate billing, old gold exchange, customer advances, and barcode/RFID counter checkout.', 'link' => '/features/pos-inventory'],
+            ['icon' => 'bi-upc-scan', 'title' => 'RFID & Barcode Stock Control', 'desc' => 'Instant tray-level RFID stock audits, counter-wise stock tracking, and multi-branch transfers.', 'link' => '/features/stock-management'],
+            ['icon' => 'bi-tools', 'title' => 'Manufacturing & Karigar Jobwork', 'desc' => 'Track gold issue/return, alloy purity, stone setting, and wastage down to the milligram.', 'link' => '/features/production'],
+            ['icon' => 'bi-calculator', 'title' => 'Jewellery Accounting & Tax', 'desc' => 'Automated tax invoicing, metal & cash ledgers, trial balance, and audit-ready financial reports.', 'link' => '/features/accounting-tax'],
+            ['icon' => 'bi-globe2', 'title' => 'Wholesale & Bullion Trading', 'desc' => 'Multi-party bullion settlements, unfixed/fixed metal balances, credit limits, and branch sync.', 'link' => '/solutions/jewellery-wholesale'],
+            ['icon' => 'bi-whatsapp', 'title' => 'Digital Catalogue & WhatsApp CRM', 'desc' => 'Share live-rate jewellery catalogues on WhatsApp and automate loyalty & occasion reminders.', 'link' => '/features/crm-rfid-barcode'],
+        ];
+
+        $countries = [
+            'ae' => [
+                'code'             => 'ae',
+                'country_name'     => 'UAE',
+                'flag'             => '🇦🇪',
+                'currency'         => 'AED',
+                'tax_name'         => 'UAE 5% VAT & 2027 E-Invoicing',
+                'eyebrow'          => 'UAE JEWELLERY ERP SOFTWARE',
+                'meta_title'       => 'Jewellery ERP Software UAE | GoldMatrix Software',
+                'meta_desc'        => 'Complete Jewellery ERP & POS software for UAE jewellers in Dubai, Sharjah, Ajman & Abu Dhabi. Supports AED live gold rates, 5% UAE VAT, RFID & multi-branch.',
+                'meta_keywords'    => 'jewellery erp software uae, jewellery software dubai, gold shop pos uae, uae vat jewellery billing, rfid jewellery software dubai',
+                'h1'               => 'Jewellery ERP Software for Retailers, Wholesalers & Manufacturers in the UAE',
+                'hero_subtitle'    => 'Built for UAE jewellery showrooms, Dubai Gold Souq wholesalers, and manufacturing units — with AED live bullion rates, 5% UAE VAT compliance, bilingual receipts, and RFID stock audits.',
+                'cities'           => ['Dubai (Gold Souq)', 'Sharjah', 'Ajman (HQ)', 'Abu Dhabi', 'Al Ain'],
+                'compliance_title' => 'Engineered for UAE Jewellery Compliance & Multi-Branch Operations',
+                'compliance_desc'  => 'Stay compliant with UAE Federal Tax Authority (FTA) rules while managing high-speed showroom billing and bullion accounts.',
+                'compliance_points'=> [
+                    ['icon' => 'bi-receipt-cutoff', 'title' => '5% UAE VAT & E-Invoicing Ready', 'desc' => 'Automated FTA-compliant tax invoices, making-charge VAT handling, and B2B/B2C e-invoicing readiness.'],
+                    ['icon' => 'bi-currency-exchange', 'title' => 'Live AED Gold & Bullion Rates', 'desc' => 'Sync 24K, 22K, 21K, and 18K AED rates across all counters and branches in real time.'],
+                    ['icon' => 'bi-translate', 'title' => 'Bilingual Arabic & English POS', 'desc' => 'Print bilingual customer invoices, repair slips, and advance receipts tailored for UAE showrooms.'],
+                    ['icon' => 'bi-shield-check', 'title' => 'AML & High-Value KYC Logs', 'desc' => 'Record customer Emirates ID / passport details for high-value cash and bullion transactions.'],
+                ],
+                'modules' => $sharedModules,
+                'faqs' => [
+                    ['q' => 'Does GoldMatrix support 5% UAE VAT and making-charge tax rules?', 'a' => 'Yes. GoldMatrix calculates 5% UAE VAT accurately on gold, diamond, and making charges, and generates FTA-ready VAT reports and bilingual tax invoices.'],
+                    ['q' => 'Can we manage multiple UAE showrooms and a wholesale office in Dubai?', 'a' => 'Yes. You can connect showrooms in Dubai, Sharjah, Ajman, and Abu Dhabi on one cloud ERP with real-time branch stock transfers and centralized pricing.'],
+                    ['q' => 'Does it support RFID tray scanning and weighing scales?', 'a' => 'Yes. GoldMatrix integrates with Chainway RFID readers for instant tray audits and connects directly to precision jewellery weighing scales.'],
+                    ['q' => 'Do you provide local onboarding and support in the UAE?', 'a' => 'Yes. Our UAE headquarters in Ajman provides local implementation, staff training, and dedicated WhatsApp & phone support.'],
+                ],
+            ],
+            'in' => [
+                'code'             => 'in',
+                'country_name'     => 'India',
+                'flag'             => '🇮🇳',
+                'currency'         => 'INR (₹)',
+                'tax_name'         => 'India GST, E-Invoice & BIS HUID',
+                'eyebrow'          => 'INDIA JEWELLERY ERP & GST SOFTWARE',
+                'meta_title'       => 'Jewellery Software India | GST, HUID & POS ERP | GoldMatrix',
+                'meta_desc'        => 'All-in-one Jewellery ERP software for Indian jewellers. Manage GST billing, E-Invoice, E-Way Bill, BIS HUID hallmarking, karigar jobwork, and girvi/mortgage.',
+                'meta_keywords'    => 'jewellery software india, jewellery billing software gst, huid jewellery software, karigar jobwork software, girvi software india',
+                'h1'               => 'Jewellery ERP & GST Billing Software for Indian Jewellers',
+                'hero_subtitle'    => 'Manage retail showroom billing, wholesale bullion, karigar jobwork, BIS HUID hallmarking, and girvi/gold loans in one fast ERP built for Indian jewellery businesses.',
+                'cities'           => ['Mumbai (Zaveri Bazaar)', 'Surat', 'Delhi NCR', 'Jaipur', 'Ahmedabad', 'Chennai'],
+                'compliance_title' => 'Built for Indian Jewellery GST, HUID & Karigar Workflows',
+                'compliance_desc'  => 'Handle every Indian jewellery compliance and accounting requirement accurately without manual spreadsheets.',
+                'compliance_points'=> [
+                    ['icon' => 'bi-file-earmark-check', 'title' => 'GST, E-Invoice & E-Way Bill', 'desc' => 'Generate HSN-wise GST invoices, GSTR-1/3B summaries, IRN E-Invoices, and E-Way Bills directly.'],
+                    ['icon' => 'bi-patch-check', 'title' => 'BIS HUID Hallmarking', 'desc' => 'Track 6-digit HUID codes per tagged item from hallmarking center issue to final customer sale.'],
+                    ['icon' => 'bi-safe2', 'title' => 'Gold Loan & Girvi (Mortgage)', 'desc' => 'Value pledged jewellery at live INR rates, calculate flexible interest, and print photo receipts.'],
+                    ['icon' => 'bi-arrow-repeat', 'title' => 'Old Gold Exchange & Schemes', 'desc' => 'Handle old gold melting/purity deductions and monthly customer gold saving schemes effortlessly.'],
+                ],
+                'modules' => $sharedModules,
+                'faqs' => [
+                    ['q' => 'Does GoldMatrix support Indian GST, E-Invoice, and E-Way Bill?', 'a' => 'Yes. GoldMatrix supports 3% jewellery GST, HSN codes, B2B E-Invoicing, E-Way Bills, and export-ready GST reports.'],
+                    ['q' => 'Can we track BIS HUID codes and karigar metal wastage?', 'a' => 'Yes. Every tagged piece stores its HUID number, and our karigar module tracks fine gold issue, return, and wastage down to milligrams.'],
+                    ['q' => 'Does it work offline if showroom internet goes down?', 'a' => 'Yes. GoldMatrix supports both cloud and offline-capable workflows so your billing counters never stop.'],
+                    ['q' => 'Is Girvi / Gold Loan management included?', 'a' => 'Yes. You can manage pledged items, interest slabs, reminders, and loan closure receipts inside the same platform.'],
+                ],
+            ],
+            'uk' => [
+                'code'             => 'uk',
+                'country_name'     => 'UK',
+                'flag'             => '🇬🇧',
+                'currency'         => 'GBP (£)',
+                'tax_name'         => 'UK VAT & Assay Hallmarking',
+                'eyebrow'          => 'UK JEWELLERY ERP & POS SOFTWARE',
+                'meta_title'       => 'Jewellery ERP & POS Software UK | GoldMatrix Software',
+                'meta_desc'        => 'Cloud Jewellery ERP & POS software for UK jewellers in London Hatton Garden, Birmingham Jewellery Quarter & nationwide. Supports GBP, UK VAT, repairs & RFID.',
+                'meta_keywords'    => 'jewellery software uk, jewellery pos software uk, hatton garden jewellery erp, uk vat jewellery software, bespoke jewellery workshop software',
+                'h1'               => 'Jewellery ERP & Showroom POS Software for UK Jewellers',
+                'hero_subtitle'    => 'Designed for UK fine jewellery retailers, Hatton Garden & Birmingham Jewellery Quarter wholesalers, and bespoke workshops — with GBP pricing, UK VAT, repair tracking, and RFID.',
+                'cities'           => ['London (Hatton Garden)', 'Birmingham (Jewellery Quarter)', 'Manchester', 'Leicester', 'Glasgow'],
+                'compliance_title' => 'Tailored for UK Jewellery Retail, Bespoke Workshops & VAT',
+                'compliance_desc'  => 'Streamline multi-store GBP sales, bespoke commissions, repairs, and HMRC-ready VAT reporting.',
+                'compliance_points'=> [
+                    ['icon' => 'bi-receipt', 'title' => 'UK VAT & Margin Scheme Ready', 'desc' => 'Handle standard 20% UK VAT, second-hand margin scheme items, and export zero-rated invoices cleanly.'],
+                    ['icon' => 'bi-award', 'title' => 'Assay Office & Hallmark Logs', 'desc' => 'Record UK Assay Office hallmarking status, metal fineness, and diamond certificate numbers per SKU.'],
+                    ['icon' => 'bi-wrench-adjustable', 'title' => 'Bespoke Orders & Repairs', 'desc' => 'Track custom engagement ring commissions, stone setting stages, and customer repair job tickets.'],
+                    ['icon' => 'bi-credit-card', 'title' => 'Multi-Store GBP POS & E-Commerce', 'desc' => 'Sync showroom stock with Shopify or WooCommerce in real time to prevent double-selling.'],
+                ],
+                'modules' => $sharedModules,
+                'faqs' => [
+                    ['q' => 'Does GoldMatrix support UK GBP currency and UK VAT?', 'a' => 'Yes. GoldMatrix supports GBP (£) pricing, UK VAT calculations, and clean VAT audit reports for your accountant.'],
+                    ['q' => 'Can we sync our UK showroom inventory with Shopify or WooCommerce?', 'a' => 'Yes. GoldMatrix includes real-time e-commerce sync so online orders and in-store POS share one live inventory.'],
+                    ['q' => 'Is it suitable for bespoke jewellers and repair workshops?', 'a' => 'Yes. You can manage custom CAD/casting jobs, loose diamond allocations, and customer repair statuses with WhatsApp/SMS updates.'],
+                    ['q' => 'Can we manage multiple UK branches from one dashboard?', 'a' => 'Yes. Owners can view live sales, stock value, and branch transfers across all UK locations in real time.'],
+                ],
+            ],
+            'sa' => [
+                'code'             => 'sa',
+                'country_name'     => 'Saudi Arabia',
+                'flag'             => '🇸🇦',
+                'currency'         => 'SAR',
+                'tax_name'         => 'ZATCA Phase 2 & 15% KSA VAT',
+                'eyebrow'          => 'SAUDI ARABIA (KSA) JEWELLERY ERP',
+                'meta_title'       => 'Jewellery ERP Software Saudi Arabia | ZATCA Ready | GoldMatrix',
+                'meta_desc'        => 'Jewellery ERP & POS software for Saudi Arabia (Riyadh, Jeddah, Dammam). Supports SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, Arabic POS & RFID.',
+                'meta_keywords'    => 'jewellery software saudi arabia, zatca jewellery pos, gold shop software riyadh, ksa jewellery erp, arabic jewellery pos',
+                'h1'               => 'Jewellery ERP & POS Software for Saudi Arabia Jewellers',
+                'hero_subtitle'    => 'Built for KSA jewellery retailers and wholesalers in Riyadh, Jeddah, and Dammam — featuring SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, and Arabic/English POS.',
+                'cities'           => ['Riyadh', 'Jeddah', 'Dammam', 'Makkah', 'Al Khobar'],
+                'compliance_title' => 'Built for Saudi Arabia (KSA) Jewellery Standards',
+                'compliance_desc'  => 'Combine bilingual Arabic/English showroom billing with fast multi-branch stock and bullion control.',
+                'compliance_points'=> [
+                    ['icon' => 'bi-qr-code-scan', 'title' => 'ZATCA E-Invoicing & 15% VAT', 'desc' => 'Structured tax invoices with QR code support and accurate 15% VAT calculation on gold & making charges.'],
+                    ['icon' => 'bi-translate', 'title' => 'Arabic & English RTL Interface', 'desc' => 'Full Arabic and English support for counter staff, customer receipts, and management dashboards.'],
+                    ['icon' => 'bi-currency-exchange', 'title' => 'Live SAR Bullion & Karat Rates', 'desc' => 'Instant SAR rate updates across 24K, 22K, 21K, and 18K jewellery counters.'],
+                    ['icon' => 'bi-building', 'title' => 'Multi-City KSA Branch Sync', 'desc' => 'Centralized control for showrooms across Riyadh, Jeddah, and Eastern Province.'],
+                ],
+                'modules' => $sharedModules,
+                'faqs' => [
+                    ['q' => 'Does GoldMatrix support Arabic language and RTL receipts?', 'a' => 'Yes. GoldMatrix supports Arabic and English interfaces as well as bilingual customer invoices.'],
+                    ['q' => 'Can we handle 15% KSA VAT and ZATCA invoice requirements?', 'a' => 'Yes. GoldMatrix supports 15% VAT calculations and structured e-invoicing workflows for KSA jewellery businesses.'],
+                    ['q' => 'Does it support RFID instant inventory for gold showrooms?', 'a' => 'Yes. Scan entire trays of gold and diamond jewellery in seconds using compatible RFID scanners.'],
+                    ['q' => 'How quickly can our team get a demo for Saudi Arabia?', 'a' => 'You can book a free 1-on-1 online demo today using the Book Free Demo button or via WhatsApp.'],
+                ],
+            ],
+        ];
+
+        return $countries[$code] ?? $countries['ae'];
+    }
+
+    // ════════════════════════════════════════════════════════
     // DYNAMIC XML SITEMAP & ROBOTS.TXT
     // ════════════════════════════════════════════════════════
 
@@ -2404,7 +2600,17 @@ class FrontendController {
             ['loc' => $baseUrl . '/solutions/jewellery-retail', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/solutions/jewellery-wholesale', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/solutions/jewellery-manufacturing', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/services', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/ae', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/in', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/uk', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/sa', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/features', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . '/features/pos-inventory', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . '/features/manufacturing-jobwork', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . '/features/accounting-gst', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . '/features/gold-diamond-management', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . '/features/crm-rfid-barcode', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/industries', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/integrations', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/about', 'lastmod' => $now, 'changefreq' => 'monthly', 'priority' => '0.7'],
