@@ -83,20 +83,15 @@ $s = $seoSettings ?? [];
       <h6 class="fw-bold text-dark mb-0"><i class="bi bi-globe2 text-primary me-2"></i>Universal Country SEO Pages (Full Homepage + Regional hreflang)</h6>
       <span class="text-muted fs-12">Each regional URL serves the full homepage tailored with local currency, tax compliance, canonical &amp; hreflang tags in sitemap.xml.</span>
     </div>
-    <span class="badge bg-success-subtle text-success px-3 py-2 fs-12">4 Regions Active</span>
+    <span class="badge bg-success-subtle text-success px-3 py-2 fs-12"><?= count($countrySeoList ?? []) ?> Regions Active</span>
   </div>
   <div class="row g-2">
-    <?php foreach ([
-      ['🇦🇪', 'UAE', '/ae', 'en-AE', 'AED · 5% UAE VAT'],
-      ['🇮🇳', 'India', '/in', 'en-IN', 'INR · GST & HUID'],
-      ['🇬🇧', 'United Kingdom', '/uk', 'en-GB', 'GBP · UK VAT'],
-      ['🇸🇦', 'Saudi Arabia', '/sa', 'en-SA', 'SAR · ZATCA'],
-    ] as [$flag, $cname, $cpath, $hcode, $cinfo]): ?>
+    <?php foreach (($countrySeoList ?? []) as $cItem): ?>
       <div class="col-12 col-sm-6 col-xl-3">
-        <a href="<?= site_url(ltrim($cpath, '/')) ?>" target="_blank" class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 border bg-light text-decoration-none">
+        <a href="<?= site_url($cItem['code']) ?>" target="_blank" class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 border bg-light text-decoration-none">
           <div>
-            <div class="fw-bold text-dark fs-13"><?= $flag ?> <?= e($cname) ?> <span class="text-primary"><?= e($cpath) ?></span></div>
-            <div class="text-muted fs-11"><?= e($hcode) ?> &bull; <?= e($cinfo) ?></div>
+            <div class="fw-bold text-dark fs-13"><?= $cItem['flag'] ?? '🌐' ?> <?= e($cItem['name']) ?> <span class="text-primary">/<?= e($cItem['code']) ?></span></div>
+            <div class="text-muted fs-11"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></div>
           </div>
           <i class="bi bi-box-arrow-up-right text-secondary fs-13"></i>
         </a>
@@ -908,9 +903,44 @@ $s = $seoSettings ?? [];
       </div>
 
       <!-- ═══════════════════════════════════════════════════════════
-           TAB 8: COUNTRY SEO (/ae, /in, /uk, /sa)
+           TAB 8: COUNTRY SEO (/ae, /in, /uk, /sa + Add New)
       ════════════════════════════════════════════════════════════ -->
       <div class="tab-pane fade <?= $activeTab === 'countries' ? 'show active' : '' ?>" id="countries-pane" role="tabpanel">
+        <!-- Add New Country Form -->
+        <div class="border rounded-4 p-3 p-md-4 bg-light mb-4">
+          <h6 class="fw-bold text-dark mb-1"><i class="bi bi-plus-circle-fill text-success me-2"></i>Add New Country SEO Page</h6>
+          <p class="text-muted fs-12 mb-3">Add any new country (e.g. Qatar <code>/qa</code>, Kuwait <code>/kw</code>, Bahrain <code>/bh</code>, Oman <code>/om</code>). It goes live immediately with full homepage + sitemap.xml + hreflang.</p>
+          <form action="<?= admin_url('seo') ?>?tab=countries" method="POST" class="row g-2 align-items-end">
+            <?= csrf_field() ?>
+            <input type="hidden" name="action" value="add_country">
+            <div class="col-6 col-md-2">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">URL Code *</label>
+              <input type="text" name="code" class="form-control form-control-sm" placeholder="e.g. qa" maxlength="5" required>
+            </div>
+            <div class="col-6 col-md-3">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">Country Name *</label>
+              <input type="text" name="name" class="form-control form-control-sm" placeholder="e.g. Qatar" required>
+            </div>
+            <div class="col-4 col-md-1">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">Flag</label>
+              <input type="text" name="flag" class="form-control form-control-sm" placeholder="🇶🇦" value="🌐">
+            </div>
+            <div class="col-4 col-md-2">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">hreflang</label>
+              <input type="text" name="hreflang" class="form-control form-control-sm" placeholder="e.g. en-QA">
+            </div>
+            <div class="col-4 col-md-2">
+              <label class="form-label fs-12 fw-semibold text-dark mb-1">Currency / Tax</label>
+              <input type="text" name="info" class="form-control form-control-sm" placeholder="e.g. QAR · Gold ERP">
+            </div>
+            <div class="col-12 col-md-2">
+              <button type="submit" class="btn btn-success btn-sm w-100 fw-semibold py-2">
+                <i class="bi bi-plus-lg me-1"></i> Add Country
+              </button>
+            </div>
+          </form>
+        </div>
+
         <form action="<?= admin_url('seo') ?>?tab=countries" method="POST">
           <?= csrf_field() ?>
           <input type="hidden" name="action" value="save_settings">
@@ -926,9 +956,8 @@ $s = $seoSettings ?? [];
 
           <div class="row g-4">
             <?php
-            $countryConfigs = [
+            $countryDefaults = [
               'ae' => [
-                'flag' => '🇦🇪', 'name' => 'UAE (/ae)', 'hreflang' => 'en-AE',
                 'title' => 'Jewellery ERP Software UAE | GoldMatrix Software',
                 'desc'  => 'Complete Jewellery ERP & POS software for UAE jewellers in Dubai, Sharjah, Ajman & Abu Dhabi. Supports AED live gold rates, 5% UAE VAT, RFID & multi-branch.',
                 'keys'  => 'jewellery erp software uae, jewellery software dubai, gold shop pos uae, uae vat jewellery billing, rfid jewellery software dubai',
@@ -937,7 +966,6 @@ $s = $seoSettings ?? [];
                 'sub' => 'Built for UAE jewellery showrooms, Dubai Gold Souq wholesalers, and manufacturing units — with AED live bullion rates, 5% UAE VAT compliance, bilingual receipts, and RFID stock audits.',
               ],
               'in' => [
-                'flag' => '🇮🇳', 'name' => 'India (/in)', 'hreflang' => 'en-IN',
                 'title' => 'Jewellery Software India | GST, HUID & POS ERP | GoldMatrix',
                 'desc'  => 'All-in-one Jewellery ERP software for Indian jewellers. Manage GST billing, E-Invoice, E-Way Bill, BIS HUID hallmarking, karigar jobwork, and girvi/mortgage.',
                 'keys'  => 'jewellery software india, jewellery billing software gst, huid jewellery software, karigar jobwork software, girvi software india',
@@ -946,7 +974,6 @@ $s = $seoSettings ?? [];
                 'sub' => 'Manage retail showroom billing, wholesale bullion, karigar jobwork, BIS HUID hallmarking, and girvi/gold loans in one fast ERP built for Indian jewellery businesses.',
               ],
               'uk' => [
-                'flag' => '🇬🇧', 'name' => 'United Kingdom (/uk)', 'hreflang' => 'en-GB',
                 'title' => 'Jewellery ERP & POS Software UK | GoldMatrix Software',
                 'desc'  => 'Cloud Jewellery ERP & POS software for UK jewellers in London Hatton Garden, Birmingham Jewellery Quarter & nationwide. Supports GBP, UK VAT, repairs & RFID.',
                 'keys'  => 'jewellery software uk, jewellery pos software uk, hatton garden jewellery erp, uk vat jewellery software, bespoke jewellery workshop software',
@@ -955,7 +982,6 @@ $s = $seoSettings ?? [];
                 'sub' => 'Designed for UK fine jewellery retailers, Hatton Garden & Birmingham Jewellery Quarter wholesalers, and bespoke workshops — with GBP pricing, UK VAT, repair tracking, and RFID.',
               ],
               'sa' => [
-                'flag' => '🇸🇦', 'name' => 'Saudi Arabia (/sa)', 'hreflang' => 'en-SA',
                 'title' => 'Jewellery ERP Software Saudi Arabia | ZATCA Ready | GoldMatrix',
                 'desc'  => 'Jewellery ERP & POS software for Saudi Arabia (Riyadh, Jeddah, Dammam). Supports SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, Arabic POS & RFID.',
                 'keys'  => 'jewellery software saudi arabia, zatca jewellery pos, gold shop software riyadh, ksa jewellery erp, arabic jewellery pos',
@@ -964,39 +990,54 @@ $s = $seoSettings ?? [];
                 'sub' => 'Built for KSA jewellery retailers and wholesalers in Riyadh, Jeddah, and Dammam — featuring SAR live gold rates, 15% VAT, ZATCA e-invoicing workflows, and Arabic/English POS.',
               ],
             ];
-            foreach ($countryConfigs as $cc => $cd):
+            foreach (($countrySeoList ?? []) as $cItem):
+              $cc = $cItem['code'];
+              $cname = $cItem['name'];
+              $cd = $countryDefaults[$cc] ?? [
+                'title'   => "Jewellery ERP Software {$cname} | GoldMatrix Software",
+                'desc'    => "Complete Jewellery ERP & POS software for {$cname} jewellers. Manage retail showrooms, wholesale bullion, manufacturing, RFID inventory, and multi-branch operations.",
+                'keys'    => "jewellery erp software " . strtolower($cname) . ", jewellery pos " . strtolower($cname),
+                'eyebrow' => strtoupper($cname) . " JEWELLERY ERP SOFTWARE",
+                'h1'      => "Jewellery ERP Software for Retailers, Wholesalers & Manufacturers in {$cname}",
+                'sub'     => "Manage {$cname} jewellery showrooms, live gold rates, inventory, manufacturing, and multi-branch operations in one unified ERP platform.",
+              ];
             ?>
               <div class="col-12 col-lg-6">
                 <div class="border rounded-4 p-3 p-md-4 bg-light h-100">
                   <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                    <h6 class="fw-bold text-dark mb-0"><?= $cd['flag'] ?> <?= e($cd['name']) ?> <span class="badge bg-white text-secondary border ms-1 fs-11"><?= e($cd['hreflang']) ?></span></h6>
-                    <a href="<?= site_url($cc) ?>" target="_blank" class="btn btn-sm btn-outline-primary py-1 px-2 fs-11">
-                      View Live <i class="bi bi-box-arrow-up-right ms-1"></i>
-                    </a>
+                    <h6 class="fw-bold text-dark mb-0"><?= $cItem['flag'] ?? '🌐' ?> <?= e($cname) ?> (/<?= e($cc) ?>) <span class="badge bg-white text-secondary border ms-1 fs-11"><?= e($cItem['hreflang']) ?></span></h6>
+                    <div class="d-flex align-items-center gap-1">
+                      <a href="<?= site_url($cc) ?>" target="_blank" class="btn btn-sm btn-outline-primary py-1 px-2 fs-11">
+                        View Live <i class="bi bi-box-arrow-up-right ms-1"></i>
+                      </a>
+                      <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2 fs-11" onclick="deleteCountrySeo('<?= e($cc) ?>', '<?= e($cname) ?>')" title="Remove Country">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
                   </div>
                   <div class="mb-2">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Title</label>
-                    <input type="text" name="settings[country_seo_<?= $cc ?>_title]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_title"] ?? $cd['title']) ?>">
+                    <input type="text" name="settings[country_seo_<?= e($cc) ?>_title]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_title"] ?? $cd['title']) ?>">
                   </div>
                   <div class="mb-2">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Description</label>
-                    <textarea name="settings[country_seo_<?= $cc ?>_desc]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_desc"] ?? $cd['desc']) ?></textarea>
+                    <textarea name="settings[country_seo_<?= e($cc) ?>_desc]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_desc"] ?? $cd['desc']) ?></textarea>
                   </div>
                   <div class="mb-2">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Meta Keywords</label>
-                    <input type="text" name="settings[country_seo_<?= $cc ?>_keywords]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_keywords"] ?? $cd['keys']) ?>">
+                    <input type="text" name="settings[country_seo_<?= e($cc) ?>_keywords]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_keywords"] ?? $cd['keys']) ?>">
                   </div>
                   <div class="mb-2">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero Eyebrow Badge</label>
-                    <input type="text" name="settings[country_seo_<?= $cc ?>_eyebrow]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_eyebrow"] ?? $cd['eyebrow']) ?>">
+                    <input type="text" name="settings[country_seo_<?= e($cc) ?>_eyebrow]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_eyebrow"] ?? $cd['eyebrow']) ?>">
                   </div>
                   <div class="mb-2">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero H1 Heading</label>
-                    <input type="text" name="settings[country_seo_<?= $cc ?>_h1]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_h1"] ?? $cd['h1']) ?>">
+                    <input type="text" name="settings[country_seo_<?= e($cc) ?>_h1]" class="form-control form-control-sm" value="<?= e($s["country_seo_{$cc}_h1"] ?? $cd['h1']) ?>">
                   </div>
                   <div class="mb-0">
                     <label class="form-label fs-12 fw-semibold text-dark mb-1">Hero Subtitle</label>
-                    <textarea name="settings[country_seo_<?= $cc ?>_subtitle]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_subtitle"] ?? $cd['sub']) ?></textarea>
+                    <textarea name="settings[country_seo_<?= e($cc) ?>_subtitle]" class="form-control form-control-sm" rows="2"><?= e($s["country_seo_{$cc}_subtitle"] ?? $cd['sub']) ?></textarea>
                   </div>
                 </div>
               </div>
@@ -1009,6 +1050,19 @@ $s = $seoSettings ?? [];
             </button>
           </div>
         </form>
+        <form id="deleteCountryForm" action="<?= admin_url('seo') ?>?tab=countries" method="POST" class="d-none">
+          <?= csrf_field() ?>
+          <input type="hidden" name="action" value="delete_country">
+          <input type="hidden" name="code" id="deleteCountryCodeInput">
+        </form>
+        <script>
+        function deleteCountrySeo(code, name) {
+          if (confirm('Remove country SEO page /' + code + ' (' + name + ')?')) {
+            document.getElementById('deleteCountryCodeInput').value = code;
+            document.getElementById('deleteCountryForm').submit();
+          }
+        }
+        </script>
       </div>
 
     </div>

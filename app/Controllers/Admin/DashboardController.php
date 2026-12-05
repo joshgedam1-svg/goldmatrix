@@ -98,8 +98,18 @@ class DashboardController {
         $totalItemsForSeo = max(1, $totalPages + $blogPosts);
         $seoScore = max(75, min(99, round((($totalItemsForSeo - $pagesWithoutSeo) / $totalItemsForSeo) * 100)));
 
+        $rawCountries = setting('country_seo_list', '');
+        $decodedCountries = !empty($rawCountries) ? json_decode($rawCountries, true) : null;
+        $countrySeoList = is_array($decodedCountries) && !empty($decodedCountries) ? $decodedCountries : [
+            ['code' => 'ae', 'name' => 'UAE',            'flag' => '🇦🇪', 'hreflang' => 'en-AE', 'info' => 'AED · 5% UAE VAT'],
+            ['code' => 'in', 'name' => 'India',          'flag' => '🇮🇳', 'hreflang' => 'en-IN', 'info' => 'INR · GST & HUID'],
+            ['code' => 'uk', 'name' => 'United Kingdom', 'flag' => '🇬🇧', 'hreflang' => 'en-GB', 'info' => 'GBP · UK VAT'],
+            ['code' => 'sa', 'name' => 'Saudi Arabia',   'flag' => '🇸🇦', 'hreflang' => 'en-SA', 'info' => 'SAR · ZATCA'],
+        ];
+
         admin_view('admin.dashboard.index', [
             'title'            => 'Dashboard — GoldMatrix Jewelry ERP',
+            'countrySeoList'   => $countrySeoList,
             'totalPages'       => $totalPages,
             'publishedPages'   => $publishedPages,
             'draftPages'       => $draftPages,

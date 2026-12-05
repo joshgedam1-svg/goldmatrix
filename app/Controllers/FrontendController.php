@@ -453,13 +453,10 @@ class FrontendController {
             $metaDesc  = $c['meta_desc'];
             $metaKeys  = $c['meta_keywords'];
             $canonical = site_url($c['code']);
-            $customHreflang = [
-                'x-default' => site_url('/'),
-                'en-AE'     => site_url('ae'),
-                'en-IN'     => site_url('in'),
-                'en-GB'     => site_url('uk'),
-                'en-SA'     => site_url('sa'),
-            ];
+            $customHreflang = ['x-default' => site_url('/')];
+            foreach ($this->getCountrySeoList() as $cItem) {
+                $customHreflang[$cItem['hreflang']] = site_url($cItem['code']);
+            }
             if (!empty($heroSlides[0])) {
                 $heroSlides[0]['badge']       = $c['flag'] . ' ' . $c['eyebrow'];
                 $heroSlides[0]['title']       = $c['h1'];
@@ -2426,6 +2423,35 @@ class FrontendController {
     public function countryUk(): void { $this->home('uk'); }
     public function countrySa(): void { $this->home('sa'); }
 
+    public function countryDynamic(string $countryCode): void {
+        $code = strtolower(trim($countryCode));
+        $list = $this->getCountrySeoList();
+        if (isset($list[$code])) {
+            $this->home($code);
+            return;
+        }
+        http_response_code(404);
+        echo "<h1>404 - Page Not Found</h1>";
+    }
+
+    private function getCountrySeoList(): array {
+        $raw = setting('country_seo_list', '');
+        $decoded = !empty($raw) ? json_decode($raw, true) : null;
+        $items = is_array($decoded) && !empty($decoded) ? $decoded : [
+            ['code' => 'ae', 'name' => 'UAE',            'flag' => '🇦🇪', 'hreflang' => 'en-AE', 'info' => 'AED · 5% UAE VAT'],
+            ['code' => 'in', 'name' => 'India',          'flag' => '🇮🇳', 'hreflang' => 'en-IN', 'info' => 'INR · GST & HUID'],
+            ['code' => 'uk', 'name' => 'United Kingdom', 'flag' => '🇬🇧', 'hreflang' => 'en-GB', 'info' => 'GBP · UK VAT'],
+            ['code' => 'sa', 'name' => 'Saudi Arabia',   'flag' => '🇸🇦', 'hreflang' => 'en-SA', 'info' => 'SAR · ZATCA'],
+        ];
+        $map = [];
+        foreach ($items as $it) {
+            if (!empty($it['code'])) {
+                $map[$it['code']] = $it;
+            }
+        }
+        return $map;
+    }
+
     private function countryLanding(string $code): void {
         $country = $this->getCountryLandingData($code);
         $canonicalUrl = site_url($code);
@@ -2610,7 +2636,20 @@ class FrontendController {
             ],
         ];
 
-        $c = $countries[$code] ?? $countries['ae'];
+        $list = $this->getCountrySeoList();
+        $meta = $list[$code] ?? ['code' => $code, 'name' => strtoupper($code), 'flag' => '🌐', 'hreflang' => 'en-' . strtoupper($code), 'info' => 'Jewellery ERP'];
+        $cname = $meta['name'];
+        $c = $countries[$code] ?? [
+            'code'          => $code,
+            'country_name'  => $cname,
+            'flag'          => $meta['flag'] ?? '🌐',
+            'eyebrow'       => strtoupper($cname) . ' JEWELLERY ERP SOFTWARE',
+            'meta_title'    => "Jewellery ERP Software {$cname} | GoldMatrix Software",
+            'meta_desc'     => "Complete Jewellery ERP & POS software for {$cname} jewellers. Manage retail showrooms, wholesale bullion, manufacturing, RFID inventory, and multi-branch operations.",
+            'meta_keywords' => "jewellery erp software " . strtolower($cname) . ", jewellery pos " . strtolower($cname),
+            'h1'            => "Jewellery ERP Software for Retailers, Wholesalers & Manufacturers in {$cname}",
+            'hero_subtitle' => "Manage {$cname} jewellery showrooms, live gold rates, inventory, manufacturing, and multi-branch operations in one unified ERP platform.",
+        ];
         $cc = $c['code'];
         $c['meta_title']    = setting("country_seo_{$cc}_title", '')    ?: $c['meta_title'];
         $c['meta_desc']     = setting("country_seo_{$cc}_desc", '')     ?: $c['meta_desc'];
@@ -2638,23 +2677,26 @@ class FrontendController {
             ['loc' => $baseUrl . '/solutions/jewellery-wholesale', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/solutions/jewellery-manufacturing', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/services', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/ae', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/in', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/uk', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => $baseUrl . '/sa', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/features', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/features/pos-inventory', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/features/manufacturing-jobwork', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/features/accounting-gst', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/features/gold-diamond-management', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/features/crm-rfid-barcode', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
+        ];
+
+        foreach ($this->getCountrySeoList() as $cItem) {
+            $urls[] = ['loc' => $baseUrl . '/' . ltrim($cItem['code'], '/'), 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'];
+        }
+
+        $urls = array_merge($urls, [
             ['loc' => $baseUrl . '/industries', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/integrations', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/about', 'lastmod' => $now, 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/contact', 'lastmod' => $now, 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/request-demo', 'lastmod' => $now, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/blog', 'lastmod' => $now, 'changefreq' => 'daily', 'priority' => '0.8'],
-        ];
+        ]);
 
         // 1. Dynamic Pages
         try {

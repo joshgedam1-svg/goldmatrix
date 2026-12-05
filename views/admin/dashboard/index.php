@@ -367,18 +367,13 @@
         <a href="<?= admin_url('seo') ?>?tab=countries" class="badge bg-primary-subtle text-primary text-decoration-none fs-11">Edit Meta <i class="bi bi-pencil ms-1"></i></a>
       </div>
       <div class="d-grid gap-2">
-        <?php foreach ([
-          ['🇦🇪', 'UAE', '/ae', 'en-AE · AED / 5% VAT'],
-          ['🇮🇳', 'India', '/in', 'en-IN · INR / GST & HUID'],
-          ['🇬🇧', 'United Kingdom', '/uk', 'en-GB · GBP / UK VAT'],
-          ['🇸🇦', 'Saudi Arabia', '/sa', 'en-SA · SAR / ZATCA'],
-        ] as [$flag, $cname, $cpath, $cmeta]): ?>
-          <a href="<?= site_url(ltrim($cpath, '/')) ?>" target="_blank" class="btn btn-light border text-start d-flex align-items-center justify-content-between py-2 px-3 rounded-3 fs-13">
+        <?php foreach (($countrySeoList ?? []) as $cItem): ?>
+          <a href="<?= site_url($cItem['code']) ?>" target="_blank" class="btn btn-light border text-start d-flex align-items-center justify-content-between py-2 px-3 rounded-3 fs-13">
             <span>
-              <span class="me-2"><?= $flag ?></span>
-              <strong class="text-dark"><?= e($cname) ?></strong>
-              <span class="text-muted fs-11 ms-1">(<?= e($cpath) ?>)</span>
-              <span class="d-block text-muted fs-11 ms-4"><?= e($cmeta) ?></span>
+              <span class="me-2"><?= $cItem['flag'] ?? '🌐' ?></span>
+              <strong class="text-dark"><?= e($cItem['name']) ?></strong>
+              <span class="text-muted fs-11 ms-1">(/<?= e($cItem['code']) ?>)</span>
+              <span class="d-block text-muted fs-11 ms-4"><?= e($cItem['hreflang']) ?> &bull; <?= e($cItem['info'] ?? '') ?></span>
             </span>
             <span class="badge bg-white text-primary border fs-11">View <i class="bi bi-box-arrow-up-right ms-1"></i></span>
           </a>

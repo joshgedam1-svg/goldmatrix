@@ -78,3 +78,6 @@ $router->get('/sa',                           [FrontendController::class, 'count
 $router->get('/sitemap.xml',        [FrontendController::class, 'sitemapXml']);
 $router->get('/robots.txt',         [FrontendController::class, 'robotsTxt']);
 
+// ── Dynamic Country SEO Pages (/qa, /kw, /bh, /om, etc.) ──
+$router->get('/{countryCode}',      [FrontendController::class, 'countryDynamic']);
+

@@ -184,6 +184,62 @@ class SeoController {
                 return;
             }
 
+            // 3b. ADD NEW COUNTRY SEO PAGE
+            if ($action === 'add_country') {
+                $code     = strtolower(preg_replace('/[^a-zA-Z\-]/', '', trim($_POST['code'] ?? '')));
+                $name     = trim($_POST['name'] ?? '');
+                $flag     = trim($_POST['flag'] ?? '🌐');
+                $hreflang = trim($_POST['hreflang'] ?? ('en-' . strtoupper($code)));
+                $info     = trim($_POST['info'] ?? 'Jewellery ERP');
+
+                if (strlen($code) < 2 || strlen($code) > 5 || empty($name)) {
+                    set_flash('error', 'Valid 2-5 letter country code (e.g. qa, kw, om) and Country Name are required.');
+                    redirect('/admin/seo?tab=countries');
+                    return;
+                }
+
+                $list = $this->getCountrySeoList();
+                $list[$code] = [
+                    'code'     => $code,
+                    'name'     => $name,
+                    'flag'     => $flag ?: '🌐',
+                    'hreflang' => $hreflang ?: ('en-' . strtoupper($code)),
+                    'info'     => $info ?: 'Jewellery ERP',
+                ];
+                $this->upsertSeoSetting('country_seo_list', json_encode(array_values($list), JSON_UNESCAPED_UNICODE));
+
+                $defaults = [
+                    "country_seo_{$code}_title"    => "Jewellery ERP Software {$name} | GoldMatrix Software",
+                    "country_seo_{$code}_desc"     => "Complete Jewellery ERP & POS software for {$name} jewellers. Manage retail showrooms, wholesale bullion, manufacturing, RFID inventory, and multi-branch operations.",
+                    "country_seo_{$code}_keywords" => "jewellery erp software " . strtolower($name) . ", jewellery pos " . strtolower($name) . ", gold shop software " . strtolower($name),
+                    "country_seo_{$code}_eyebrow"  => strtoupper($name) . " JEWELLERY ERP SOFTWARE",
+                    "country_seo_{$code}_h1"       => "Jewellery ERP Software for Retailers, Wholesalers & Manufacturers in {$name}",
+                    "country_seo_{$code}_subtitle" => "Manage {$name} jewellery showrooms, live gold rates, inventory, manufacturing, and multi-branch operations in one unified ERP platform.",
+                ];
+                foreach ($defaults as $k => $v) {
+                    if (!setting($k, '')) {
+                        $this->upsertSeoSetting($k, $v);
+                    }
+                }
+
+                set_flash('success', "Country page '/{$code}' ({$name}) added! It is now live and included in sitemap.xml.");
+                redirect('/admin/seo?tab=countries');
+                return;
+            }
+
+            // 3c. DELETE COUNTRY SEO PAGE
+            if ($action === 'delete_country') {
+                $code = strtolower(trim($_POST['code'] ?? ''));
+                $list = $this->getCountrySeoList();
+                if ($code !== '' && isset($list[$code])) {
+                    unset($list[$code]);
+                    $this->upsertSeoSetting('country_seo_list', json_encode(array_values($list), JSON_UNESCAPED_UNICODE));
+                    set_flash('success', "Country page '/{$code}' removed.");
+                }
+                redirect('/admin/seo?tab=countries');
+                return;
+            }
+
             // 4. SAVE GENERAL SEO SETTINGS
             if ($action === 'save_settings') {
                 $fields = $_POST['settings'] ?? [];
@@ -266,17 +322,47 @@ class SeoController {
         $seoHealthScore = $totalAudited > 0 ? round(($goodSeoCount / $totalAudited) * 100) : 100;
 
         admin_view('admin.seo.index', [
-            'title'          => 'Universal SEO & Webmaster Manager — GoldMatrix CMS',
-            'activeTab'      => $activeTab,
-            'seoSettings'    => $seoSettings,
-            'redirects'      => $redirects,
-            'auditPages'     => $auditPages,
-            'seoHealthScore' => $seoHealthScore,
-            'missingTitles'  => $missingTitles,
-            'missingDesc'    => $missingDesc,
-            'goodSeoCount'   => $goodSeoCount,
-            'totalAudited'   => $totalAudited,
+            'title'           => 'Universal SEO & Webmaster Manager — GoldMatrix CMS',
+            'activeTab'       => $activeTab,
+            'seoSettings'     => $seoSettings,
+            'countrySeoList'  => array_values($this->getCountrySeoList()),
+            'redirects'       => $redirects,
+            'auditPages'      => $auditPages,
+            'seoHealthScore'  => $seoHealthScore,
+            'missingTitles'   => $missingTitles,
+            'missingDesc'     => $missingDesc,
+            'goodSeoCount'    => $goodSeoCount,
+            'totalAudited'    => $totalAudited,
         ]);
+    }
+
+    private function upsertSeoSetting(string $key, string $val): void {
+        try {
+            $exists = $this->db->fetch("SELECT 1 FROM settings WHERE setting_key = ?", [$key]);
+            if ($exists) {
+                $this->db->query("UPDATE settings SET setting_value = ? WHERE setting_key = ?", [$val, $key]);
+            } else {
+                $this->db->query("INSERT INTO settings (group_name, setting_key, setting_value) VALUES ('seo', ?, ?)", [$key, $val]);
+            }
+        } catch (\Throwable $e) {}
+    }
+
+    private function getCountrySeoList(): array {
+        $raw = setting('country_seo_list', '');
+        $decoded = !empty($raw) ? json_decode($raw, true) : null;
+        $items = is_array($decoded) && !empty($decoded) ? $decoded : [
+            ['code' => 'ae', 'name' => 'UAE',            'flag' => '🇦🇪', 'hreflang' => 'en-AE', 'info' => 'AED · 5% UAE VAT'],
+            ['code' => 'in', 'name' => 'India',          'flag' => '🇮🇳', 'hreflang' => 'en-IN', 'info' => 'INR · GST & HUID'],
+            ['code' => 'uk', 'name' => 'United Kingdom', 'flag' => '🇬🇧', 'hreflang' => 'en-GB', 'info' => 'GBP · UK VAT'],
+            ['code' => 'sa', 'name' => 'Saudi Arabia',   'flag' => '🇸🇦', 'hreflang' => 'en-SA', 'info' => 'SAR · ZATCA'],
+        ];
+        $map = [];
+        foreach ($items as $it) {
+            if (!empty($it['code'])) {
+                $map[$it['code']] = $it;
+            }
+        }
+        return $map;
     }
 
     /**
