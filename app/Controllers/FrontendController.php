@@ -429,7 +429,7 @@ class FrontendController {
         ];
     }
 
-    public function home(): void {
+    public function home(?string $countryCode = null): void {
         if (setting('content_sync_version', '') !== '2026-11-28-v2') {
             try {
                 $syncFn = require dirname(__DIR__) . '/Data/sync_live_content.php';
@@ -440,13 +440,42 @@ class FrontendController {
             } catch (\Throwable $e) {}
         }
 
+        $heroSlides = $this->hpItems('hero_slides');
+        $metaTitle  = $this->hp('meta_title', 'Jewellery Software & ERP for Jewellers | GoldMatrix Software');
+        $metaDesc   = $this->hp('meta_desc', 'Jewellery software for retail, wholesale and manufacturing. Manage stock, POS billing, orders, production and branches in one ERP. Book a free demo.');
+        $metaKeys   = $this->hp('meta_keywords', 'jewelry erp software, jewellery pos system, gold shop software, jewellery management software');
+        $canonical  = site_url('/');
+        $customHreflang = null;
+
+        if ($countryCode !== null) {
+            $c = $this->getCountryLandingData($countryCode);
+            $metaTitle = $c['meta_title'];
+            $metaDesc  = $c['meta_desc'];
+            $metaKeys  = $c['meta_keywords'];
+            $canonical = site_url($c['code']);
+            $customHreflang = [
+                'x-default' => site_url('/'),
+                'en-AE'     => site_url('ae'),
+                'en-IN'     => site_url('in'),
+                'en-GB'     => site_url('uk'),
+                'en-SA'     => site_url('sa'),
+            ];
+            if (!empty($heroSlides[0])) {
+                $heroSlides[0]['badge']       = $c['flag'] . ' ' . $c['eyebrow'];
+                $heroSlides[0]['title']       = $c['h1'];
+                $heroSlides[0]['description'] = $c['hero_subtitle'];
+            }
+        }
+
         $data = [
             // ── META/SEO ──
-            'meta_title'        => $this->hp('meta_title',         'Jewellery Software & ERP for Jewellers | GoldMatrix Software'),
-            'meta_desc'         => $this->hp('meta_desc',          'Jewellery software for retail, wholesale and manufacturing. Manage stock, POS billing, orders, production and branches in one ERP. Book a free demo.'),
-            'meta_keywords'     => $this->hp('meta_keywords',      'jewelry erp software, jewellery pos system, gold shop software, jewellery management software'),
-            'og_title'          => $this->hp('og_title',           'Jewellery Software & ERP for Jewellers | GoldMatrix Software'),
-            'og_desc'           => $this->hp('og_desc',            'Jewellery software for retail, wholesale and manufacturing. Manage stock, POS billing, orders, production and branches in one ERP. Book a free demo.'),
+            'meta_title'        => $metaTitle,
+            'meta_desc'         => $metaDesc,
+            'meta_keywords'     => $metaKeys,
+            'canonical_url'     => $canonical,
+            'custom_hreflang'   => $customHreflang,
+            'og_title'          => $metaTitle,
+            'og_desc'           => $metaDesc,
             'og_image'          => $this->hp('og_image',           ''),
 
             // ── HERO ──
@@ -464,7 +493,7 @@ class FrontendController {
             'hero_sub_badge4'   => $this->hp('hero_sub_badge4',    'Secure & Reliable'),
             'hero_image'        => $this->hp('hero_image',         ''),
             'hero_display_mode' => $this->hp('hero_display_mode',  'auto'),
-            'hero_slides'       => $this->hpItems('hero_slides'),
+            'hero_slides'       => $heroSlides,
 
             // ── FEATURE SHOWCASE ──
             'showcase_enabled'         => $this->hp('showcase_enabled',         '1'),
@@ -2392,10 +2421,10 @@ class FrontendController {
     // COUNTRY-SPECIFIC SEO LANDING PAGES (/ae, /in, /uk, /sa)
     // ════════════════════════════════════════════════════════
 
-    public function countryAe(): void { $this->countryLanding('ae'); }
-    public function countryIn(): void { $this->countryLanding('in'); }
-    public function countryUk(): void { $this->countryLanding('uk'); }
-    public function countrySa(): void { $this->countryLanding('sa'); }
+    public function countryAe(): void { $this->home('ae'); }
+    public function countryIn(): void { $this->home('in'); }
+    public function countryUk(): void { $this->home('uk'); }
+    public function countrySa(): void { $this->home('sa'); }
 
     private function countryLanding(string $code): void {
         $country = $this->getCountryLandingData($code);
