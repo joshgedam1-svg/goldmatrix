@@ -76,6 +76,35 @@ $s = $seoSettings ?? [];
   </div>
 </div>
 
+<!-- UNIVERSAL COUNTRY SEO PAGES (hreflang) -->
+<div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 bg-white mb-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <h6 class="fw-bold text-dark mb-0"><i class="bi bi-globe2 text-primary me-2"></i>Universal Country SEO Pages (Full Homepage + Regional hreflang)</h6>
+      <span class="text-muted fs-12">Each regional URL serves the full homepage tailored with local currency, tax compliance, canonical &amp; hreflang tags in sitemap.xml.</span>
+    </div>
+    <span class="badge bg-success-subtle text-success px-3 py-2 fs-12">4 Regions Active</span>
+  </div>
+  <div class="row g-2">
+    <?php foreach ([
+      ['🇦🇪', 'UAE', '/ae', 'en-AE', 'AED · 5% UAE VAT'],
+      ['🇮🇳', 'India', '/in', 'en-IN', 'INR · GST & HUID'],
+      ['🇬🇧', 'United Kingdom', '/uk', 'en-GB', 'GBP · UK VAT'],
+      ['🇸🇦', 'Saudi Arabia', '/sa', 'en-SA', 'SAR · ZATCA'],
+    ] as [$flag, $cname, $cpath, $hcode, $cinfo]): ?>
+      <div class="col-12 col-sm-6 col-xl-3">
+        <a href="<?= site_url(ltrim($cpath, '/')) ?>" target="_blank" class="d-flex align-items-center justify-content-between p-2 px-3 rounded-3 border bg-light text-decoration-none">
+          <div>
+            <div class="fw-bold text-dark fs-13"><?= $flag ?> <?= e($cname) ?> <span class="text-primary"><?= e($cpath) ?></span></div>
+            <div class="text-muted fs-11"><?= e($hcode) ?> &bull; <?= e($cinfo) ?></div>
+          </div>
+          <i class="bi bi-box-arrow-up-right text-secondary fs-13"></i>
+        </a>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</div>
+
 <!-- MAIN TABBED INTERFACE -->
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
   <div class="card-header bg-white border-bottom p-0">
