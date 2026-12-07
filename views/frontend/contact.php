@@ -378,6 +378,26 @@ $heroStyleClass = 'bg-theme-' . ($hero_bg_style ?? 'dark');
           </div>
           <?php endif; ?>
 
+          <!-- Social Media Channels (Facebook, Twitter/X, LinkedIn, Instagram) -->
+          <div class="contact-office-card">
+            <div class="text-uppercase fw-bold text-muted fs-11 mb-2" style="letter-spacing:1.5px;">CONNECT ON SOCIAL MEDIA</div>
+            <h3 class="contact-card-title mb-3">Follow GoldMatrix</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="<?= e(setting('facebook_page_url', 'https://www.facebook.com/goldmatrixsoftware')) ?>" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
+                <i class="bi bi-facebook"></i> Facebook
+              </a>
+              <a href="https://twitter.com/<?= ltrim(e(setting('twitter_handle', 'goldmatrixerp')), '@') ?>" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
+                <i class="bi bi-twitter-x"></i> Twitter / X
+              </a>
+              <a href="<?= e(setting('linkedin_page_url', 'https://www.linkedin.com/company/goldmatrix-software')) ?>" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
+                <i class="bi bi-linkedin"></i> LinkedIn
+              </a>
+              <a href="<?= e(setting('instagram_url', 'https://www.instagram.com/goldmatrixsoftware')) ?>" target="_blank" rel="noopener" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3">
+                <i class="bi bi-instagram"></i> Instagram
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
 
