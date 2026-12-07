@@ -156,7 +156,15 @@ $twitterCard   = setting('twitter_card_type', 'summary_large_image');
 </script>
 <?php endif; ?>
 
-<?php if (!empty($gtmId)): ?>
+<?php if (empty($gtmId)): ?>
+<!-- Google Tag (GTM-MPM7FHDX) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MPM7FHDX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<?php elseif (!empty($gtmId)): ?>
 <!-- Google Tag Manager (GTM) Container -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
