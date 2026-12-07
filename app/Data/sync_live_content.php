@@ -237,6 +237,7 @@ return function (\App\Services\Database $db): array {
         'contact_india_phone'      => ['+971 502743168', 'Secondary Phone', 'text'],
         'contact_india_whatsapp'   => ['+971 502743168', 'Secondary WhatsApp', 'text'],
         'contact_hotline_whatsapp' => ['+971 502743168', 'Hotline WhatsApp', 'text'],
+        'social_whatsapp'          => ['https://wa.me/971502743168', 'WhatsApp Social URL', 'text'],
         'features_cta_whatsapp'    => ['+971 502743168', 'Features CTA WhatsApp', 'text'],
         'about_cta_whatsapp'       => ['+971 502743168', 'About CTA WhatsApp', 'text'],
         'contact_seo_meta_desc'    => ['Contact GoldMatrix Jewellery ERP specialists. UAE Headquarters at Conqueror Tower, Ajman. Call +971 502743168.', 'Contact SEO Meta Desc', 'textarea'],
@@ -260,7 +261,7 @@ return function (\App\Services\Database $db): array {
     foreach ($settingsMap as $k => [$v, $lbl, $tp]) {
         $upsertSetting($k, $v, $lbl, $tp);
     }
-    $upsertSetting('content_sync_version', '2026-11-28-v2', 'Content Sync Version', 'text');
+    $upsertSetting('content_sync_version', '2026-12-07-v1', 'Content Sync Version', 'text');
     $log[] = 'Synced settings (' . count($settingsMap) . ' keys)';
 
     // 9b. Client Logo Testimonials

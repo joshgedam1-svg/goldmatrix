@@ -313,7 +313,13 @@ $companyName = setting('company_name', 'GoldMatrix');
             $li  = setting('social_linkedin', '');
             $tw  = setting('social_twitter', '');
             $yt  = setting('social_youtube', '');
-            $wa  = setting('social_whatsapp', '');
+            $wa  = trim((string)setting('social_whatsapp', 'https://wa.me/971502743168'));
+            if ($wa === '' || $wa === '#') {
+              $wa = 'https://wa.me/971502743168';
+            } elseif (stripos($wa, 'http') !== 0) {
+              $waDigits = preg_replace('/[^0-9]/', '', $wa);
+              $wa = 'https://wa.me/' . ($waDigits ?: '971502743168');
+            }
             $pin = setting('social_pinterest', '');
             $tg  = setting('social_telegram', '');
             $customSocialRaw = setting('custom_social_links', '[]');
